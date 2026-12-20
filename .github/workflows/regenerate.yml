@@ -97,7 +97,7 @@ jobs:
             echo
             echo "Build and tests: **$TEST_OUTCOME** ([run]($RUN_URL))."
             echo
-            echo "Pull requests opened by Actions don't trigger CI on their own; close and reopen this one to run it."
+            echo "CI on pull requests opened by Actions waits for a maintainer to approve the run."
             echo
             echo '```'
             git diff --stat HEAD~1 -- spec client/src/generated | tail -5
