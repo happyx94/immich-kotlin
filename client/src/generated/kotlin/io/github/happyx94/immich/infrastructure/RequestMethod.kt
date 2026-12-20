@@ -1,0 +1,8 @@
+package io.github.happyx94.immich.infrastructure
+
+/**
+ * Provides enumerated HTTP verbs
+ */
+public enum class RequestMethod {
+    GET, DELETE, HEAD, OPTIONS, PATCH, POST, PUT
+}
