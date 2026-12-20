@@ -40,7 +40,7 @@ import kotlinx.serialization.encoding.Encoder
  * @param isAvailable Whether a new version is available
  * @param releaseVersion
  * @param serverVersion
- * @param type Release type
+ * @param type
  */
 @Serializable
 
@@ -60,9 +60,8 @@ public data class ReleaseEventV1 (
     @SerialName(value = "serverVersion")
     val serverVersion: ServerVersionResponseDto,
 
-    /* Release type */
     @Contextual @SerialName(value = "type")
-    val type: ReleaseType?
+    val type: ReleaseType
 
 ) {
 

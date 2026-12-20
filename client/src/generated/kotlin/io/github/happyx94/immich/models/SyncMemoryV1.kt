@@ -58,7 +58,7 @@ public data class SyncMemoryV1 (
 
     /* Data */
     @Contextual @SerialName(value = "data")
-    val `data`: kotlin.collections.Map<kotlin.String, kotlinx.serialization.json.JsonElement?>,
+    val `data`: kotlin.collections.Map<kotlin.String, kotlinx.serialization.json.JsonElement>,
 
     /* Deleted at */
     @Contextual @SerialName(value = "deletedAt")

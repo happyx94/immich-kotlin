@@ -23,8 +23,6 @@
 
 package io.github.happyx94.immich.models
 
-import io.github.happyx94.immich.models.UserConfigAppriseDto
-import io.github.happyx94.immich.models.UserConfigSmtpDto
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
@@ -36,18 +34,20 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 /**
- * @param apprise
- * @param smtp
+ * @param count Number of assets with this facet value
+ * @param `value` Facet value
  */
 @Serializable
 
-public data class UserConfigNotificationsDto (
+public data class SearchFacetCountResponseDto (
 
-    @SerialName(value = "apprise")
-    val apprise: UserConfigAppriseDto,
+    /* Number of assets with this facet value */
+    @SerialName(value = "count")
+    val count: kotlin.Long,
 
-    @SerialName(value = "smtp")
-    val smtp: UserConfigSmtpDto
+    /* Facet value */
+    @SerialName(value = "value")
+    val `value`: kotlin.String
 
 ) {
 

@@ -27,9 +27,7 @@ import java.io.IOException
 import okhttp3.Call
 import okhttp3.HttpUrl
 
-import io.github.happyx94.immich.models.AdminConfigAppriseDto
 import io.github.happyx94.immich.models.AdminConfigSmtpDto
-import io.github.happyx94.immich.models.EmailTemplate
 import io.github.happyx94.immich.models.NotificationCreateDto
 import io.github.happyx94.immich.models.NotificationDto
 import io.github.happyx94.immich.models.TemplateDto
@@ -151,9 +149,7 @@ public open class NotificationsAdminApi(basePath: kotlin.String = defaultBasePat
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    @Deprecated(message = "This operation is deprecated.")
     public fun getNotificationTemplateAdmin(name: kotlin.String, templateDto: TemplateDto) : TemplateResponseDto {
-        @Suppress("DEPRECATION")
         val localVarResponse = getNotificationTemplateAdminWithHttpInfo(name = name, templateDto = templateDto)
 
         return when (localVarResponse.responseType) {
@@ -183,9 +179,7 @@ public open class NotificationsAdminApi(basePath: kotlin.String = defaultBasePat
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    @Deprecated(message = "This operation is deprecated.")
     public fun getNotificationTemplateAdminWithHttpInfo(name: kotlin.String, templateDto: TemplateDto) : ApiResponse<TemplateResponseDto?> {
-        @Suppress("DEPRECATION")
         val localVariableConfig = getNotificationTemplateAdminRequestConfig(name = name, templateDto = templateDto)
 
         return request<TemplateDto, TemplateResponseDto>(
@@ -200,7 +194,6 @@ public open class NotificationsAdminApi(basePath: kotlin.String = defaultBasePat
      * @param templateDto 
      * @return RequestConfig
      */
-    @Deprecated(message = "This operation is deprecated.")
     public fun getNotificationTemplateAdminRequestConfig(name: kotlin.String, templateDto: TemplateDto) : RequestConfig<TemplateDto> {
         val localVariableBody = templateDto
         val localVariableQuery: MultiValueMap = mutableMapOf()
@@ -211,155 +204,6 @@ public open class NotificationsAdminApi(basePath: kotlin.String = defaultBasePat
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/admin/notifications/templates/{name}".replace("{"+"name"+"}", encodeURIComponent(name.toString())),
-            query = localVariableQuery,
-            headers = localVariableHeaders,
-            requiresAuthentication = true,
-            body = localVariableBody
-        )
-    }
-
-    /**
-     * POST /admin/notifications/templates/{name}/preview
-     * Preview email template
-     * Render the provided email template as an HTML document.
-     * @param name 
-     * @param templateDto 
-     * @return kotlin.String
-     * @throws IllegalStateException If the request is not correctly configured
-     * @throws IOException Rethrows the OkHttp execute method exception
-     * @throws UnsupportedOperationException If the API returns an informational or redirection response
-     * @throws ClientException If the API returns a client error response
-     * @throws ServerException If the API returns a server error response
-     */
-    @Suppress("UNCHECKED_CAST")
-    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    public fun previewNotificationTemplateAdmin(name: EmailTemplate, templateDto: TemplateDto) : kotlin.String {
-        val localVarResponse = previewNotificationTemplateAdminWithHttpInfo(name = name, templateDto = templateDto)
-
-        return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.String
-            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
-            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
-            ResponseType.ClientError -> {
-                val localVarError = localVarResponse as ClientError<*>
-                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
-            }
-            ResponseType.ServerError -> {
-                val localVarError = localVarResponse as ServerError<*>
-                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
-            }
-        }
-    }
-
-    /**
-     * POST /admin/notifications/templates/{name}/preview
-     * Preview email template
-     * Render the provided email template as an HTML document.
-     * @param name 
-     * @param templateDto 
-     * @return ApiResponse<kotlin.String?>
-     * @throws IllegalStateException If the request is not correctly configured
-     * @throws IOException Rethrows the OkHttp execute method exception
-     */
-    @Suppress("UNCHECKED_CAST")
-    @Throws(IllegalStateException::class, IOException::class)
-    public fun previewNotificationTemplateAdminWithHttpInfo(name: EmailTemplate, templateDto: TemplateDto) : ApiResponse<kotlin.String?> {
-        val localVariableConfig = previewNotificationTemplateAdminRequestConfig(name = name, templateDto = templateDto)
-
-        return request<TemplateDto, kotlin.String>(
-            localVariableConfig
-        )
-    }
-
-    /**
-     * To obtain the request config of the operation previewNotificationTemplateAdmin
-     *
-     * @param name 
-     * @param templateDto 
-     * @return RequestConfig
-     */
-    public fun previewNotificationTemplateAdminRequestConfig(name: EmailTemplate, templateDto: TemplateDto) : RequestConfig<TemplateDto> {
-        val localVariableBody = templateDto
-        val localVariableQuery: MultiValueMap = mutableMapOf()
-        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
-        localVariableHeaders["Content-Type"] = "application/json"
-        
-
-        return RequestConfig(
-            method = RequestMethod.POST,
-            path = "/admin/notifications/templates/{name}/preview".replace("{"+"name"+"}", encodeURIComponent(name.toString())),
-            query = localVariableQuery,
-            headers = localVariableHeaders,
-            requiresAuthentication = true,
-            body = localVariableBody
-        )
-    }
-
-    /**
-     * POST /admin/notifications/test-apprise
-     * Test Apprise connection
-     * Check that the Apprise API server can be reached with the provided login, without sending anything.
-     * @param adminConfigAppriseDto 
-     * @return void
-     * @throws IllegalStateException If the request is not correctly configured
-     * @throws IOException Rethrows the OkHttp execute method exception
-     * @throws UnsupportedOperationException If the API returns an informational or redirection response
-     * @throws ClientException If the API returns a client error response
-     * @throws ServerException If the API returns a server error response
-     */
-    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    public fun sendTestAppriseAdmin(adminConfigAppriseDto: AdminConfigAppriseDto) : Unit {
-        val localVarResponse = sendTestAppriseAdminWithHttpInfo(adminConfigAppriseDto = adminConfigAppriseDto)
-
-        return when (localVarResponse.responseType) {
-            ResponseType.Success -> Unit
-            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
-            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
-            ResponseType.ClientError -> {
-                val localVarError = localVarResponse as ClientError<*>
-                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
-            }
-            ResponseType.ServerError -> {
-                val localVarError = localVarResponse as ServerError<*>
-                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
-            }
-        }
-    }
-
-    /**
-     * POST /admin/notifications/test-apprise
-     * Test Apprise connection
-     * Check that the Apprise API server can be reached with the provided login, without sending anything.
-     * @param adminConfigAppriseDto 
-     * @return ApiResponse<Unit?>
-     * @throws IllegalStateException If the request is not correctly configured
-     * @throws IOException Rethrows the OkHttp execute method exception
-     */
-    @Throws(IllegalStateException::class, IOException::class)
-    public fun sendTestAppriseAdminWithHttpInfo(adminConfigAppriseDto: AdminConfigAppriseDto) : ApiResponse<Unit?> {
-        val localVariableConfig = sendTestAppriseAdminRequestConfig(adminConfigAppriseDto = adminConfigAppriseDto)
-
-        return request<AdminConfigAppriseDto, Unit>(
-            localVariableConfig
-        )
-    }
-
-    /**
-     * To obtain the request config of the operation sendTestAppriseAdmin
-     *
-     * @param adminConfigAppriseDto 
-     * @return RequestConfig
-     */
-    public fun sendTestAppriseAdminRequestConfig(adminConfigAppriseDto: AdminConfigAppriseDto) : RequestConfig<AdminConfigAppriseDto> {
-        val localVariableBody = adminConfigAppriseDto
-        val localVariableQuery: MultiValueMap = mutableMapOf()
-        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
-        localVariableHeaders["Content-Type"] = "application/json"
-        
-
-        return RequestConfig(
-            method = RequestMethod.POST,
-            path = "/admin/notifications/test-apprise",
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

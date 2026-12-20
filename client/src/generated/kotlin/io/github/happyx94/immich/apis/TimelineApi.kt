@@ -66,7 +66,6 @@ public open class TimelineApi(basePath: kotlin.String = defaultBasePath, client:
      * @param timeBucket Time bucket identifier in YYYY-MM-DDT00:00:00.000Z format
      * @param albumId Filter assets belonging to a specific album (optional)
      * @param bbox Bounding box coordinates as west,south,east,north (WGS84) (optional)
-     * @param hasCoordinates Filter by GPS coordinates (true for assets with coordinates only, false for assets without) (optional)
      * @param isFavorite Filter by favorite status (true for favorites only, false for non-favorites only) (optional)
      * @param isTrashed Filter by trash status (true for trashed assets only, false for non-trashed only) (optional)
      * @param key  (optional)
@@ -89,8 +88,8 @@ public open class TimelineApi(basePath: kotlin.String = defaultBasePath, client:
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    public fun getTimeBucket(timeBucket: kotlin.String, albumId: java.util.UUID? = null, bbox: kotlin.String? = null, hasCoordinates: kotlin.Boolean? = null, isFavorite: kotlin.Boolean? = null, isTrashed: kotlin.Boolean? = null, key: kotlin.String? = null, order: AssetOrder? = null, orderBy: AssetOrderBy? = null, personId: java.util.UUID? = null, slug: kotlin.String? = null, tagId: java.util.UUID? = null, userId: java.util.UUID? = null, visibility: AssetVisibility? = null, withCoordinates: kotlin.Boolean? = null, withPartners: kotlin.Boolean? = null, withStacked: kotlin.Boolean? = null) : TimeBucketAssetResponseDto {
-        val localVarResponse = getTimeBucketWithHttpInfo(timeBucket = timeBucket, albumId = albumId, bbox = bbox, hasCoordinates = hasCoordinates, isFavorite = isFavorite, isTrashed = isTrashed, key = key, order = order, orderBy = orderBy, personId = personId, slug = slug, tagId = tagId, userId = userId, visibility = visibility, withCoordinates = withCoordinates, withPartners = withPartners, withStacked = withStacked)
+    public fun getTimeBucket(timeBucket: kotlin.String, albumId: java.util.UUID? = null, bbox: kotlin.String? = null, isFavorite: kotlin.Boolean? = null, isTrashed: kotlin.Boolean? = null, key: kotlin.String? = null, order: AssetOrder? = null, orderBy: AssetOrderBy? = null, personId: java.util.UUID? = null, slug: kotlin.String? = null, tagId: java.util.UUID? = null, userId: java.util.UUID? = null, visibility: AssetVisibility? = null, withCoordinates: kotlin.Boolean? = null, withPartners: kotlin.Boolean? = null, withStacked: kotlin.Boolean? = null) : TimeBucketAssetResponseDto {
+        val localVarResponse = getTimeBucketWithHttpInfo(timeBucket = timeBucket, albumId = albumId, bbox = bbox, isFavorite = isFavorite, isTrashed = isTrashed, key = key, order = order, orderBy = orderBy, personId = personId, slug = slug, tagId = tagId, userId = userId, visibility = visibility, withCoordinates = withCoordinates, withPartners = withPartners, withStacked = withStacked)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as TimeBucketAssetResponseDto
@@ -114,7 +113,6 @@ public open class TimelineApi(basePath: kotlin.String = defaultBasePath, client:
      * @param timeBucket Time bucket identifier in YYYY-MM-DDT00:00:00.000Z format
      * @param albumId Filter assets belonging to a specific album (optional)
      * @param bbox Bounding box coordinates as west,south,east,north (WGS84) (optional)
-     * @param hasCoordinates Filter by GPS coordinates (true for assets with coordinates only, false for assets without) (optional)
      * @param isFavorite Filter by favorite status (true for favorites only, false for non-favorites only) (optional)
      * @param isTrashed Filter by trash status (true for trashed assets only, false for non-trashed only) (optional)
      * @param key  (optional)
@@ -134,8 +132,8 @@ public open class TimelineApi(basePath: kotlin.String = defaultBasePath, client:
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    public fun getTimeBucketWithHttpInfo(timeBucket: kotlin.String, albumId: java.util.UUID?, bbox: kotlin.String?, hasCoordinates: kotlin.Boolean?, isFavorite: kotlin.Boolean?, isTrashed: kotlin.Boolean?, key: kotlin.String?, order: AssetOrder?, orderBy: AssetOrderBy?, personId: java.util.UUID?, slug: kotlin.String?, tagId: java.util.UUID?, userId: java.util.UUID?, visibility: AssetVisibility?, withCoordinates: kotlin.Boolean?, withPartners: kotlin.Boolean?, withStacked: kotlin.Boolean?) : ApiResponse<TimeBucketAssetResponseDto?> {
-        val localVariableConfig = getTimeBucketRequestConfig(timeBucket = timeBucket, albumId = albumId, bbox = bbox, hasCoordinates = hasCoordinates, isFavorite = isFavorite, isTrashed = isTrashed, key = key, order = order, orderBy = orderBy, personId = personId, slug = slug, tagId = tagId, userId = userId, visibility = visibility, withCoordinates = withCoordinates, withPartners = withPartners, withStacked = withStacked)
+    public fun getTimeBucketWithHttpInfo(timeBucket: kotlin.String, albumId: java.util.UUID?, bbox: kotlin.String?, isFavorite: kotlin.Boolean?, isTrashed: kotlin.Boolean?, key: kotlin.String?, order: AssetOrder?, orderBy: AssetOrderBy?, personId: java.util.UUID?, slug: kotlin.String?, tagId: java.util.UUID?, userId: java.util.UUID?, visibility: AssetVisibility?, withCoordinates: kotlin.Boolean?, withPartners: kotlin.Boolean?, withStacked: kotlin.Boolean?) : ApiResponse<TimeBucketAssetResponseDto?> {
+        val localVariableConfig = getTimeBucketRequestConfig(timeBucket = timeBucket, albumId = albumId, bbox = bbox, isFavorite = isFavorite, isTrashed = isTrashed, key = key, order = order, orderBy = orderBy, personId = personId, slug = slug, tagId = tagId, userId = userId, visibility = visibility, withCoordinates = withCoordinates, withPartners = withPartners, withStacked = withStacked)
 
         return request<Unit, TimeBucketAssetResponseDto>(
             localVariableConfig
@@ -148,7 +146,6 @@ public open class TimelineApi(basePath: kotlin.String = defaultBasePath, client:
      * @param timeBucket Time bucket identifier in YYYY-MM-DDT00:00:00.000Z format
      * @param albumId Filter assets belonging to a specific album (optional)
      * @param bbox Bounding box coordinates as west,south,east,north (WGS84) (optional)
-     * @param hasCoordinates Filter by GPS coordinates (true for assets with coordinates only, false for assets without) (optional)
      * @param isFavorite Filter by favorite status (true for favorites only, false for non-favorites only) (optional)
      * @param isTrashed Filter by trash status (true for trashed assets only, false for non-trashed only) (optional)
      * @param key  (optional)
@@ -164,7 +161,7 @@ public open class TimelineApi(basePath: kotlin.String = defaultBasePath, client:
      * @param withStacked Include stacked assets in the response. When true, only primary assets from stacks are returned. (optional)
      * @return RequestConfig
      */
-    public fun getTimeBucketRequestConfig(timeBucket: kotlin.String, albumId: java.util.UUID?, bbox: kotlin.String?, hasCoordinates: kotlin.Boolean?, isFavorite: kotlin.Boolean?, isTrashed: kotlin.Boolean?, key: kotlin.String?, order: AssetOrder?, orderBy: AssetOrderBy?, personId: java.util.UUID?, slug: kotlin.String?, tagId: java.util.UUID?, userId: java.util.UUID?, visibility: AssetVisibility?, withCoordinates: kotlin.Boolean?, withPartners: kotlin.Boolean?, withStacked: kotlin.Boolean?) : RequestConfig<Unit> {
+    public fun getTimeBucketRequestConfig(timeBucket: kotlin.String, albumId: java.util.UUID?, bbox: kotlin.String?, isFavorite: kotlin.Boolean?, isTrashed: kotlin.Boolean?, key: kotlin.String?, order: AssetOrder?, orderBy: AssetOrderBy?, personId: java.util.UUID?, slug: kotlin.String?, tagId: java.util.UUID?, userId: java.util.UUID?, visibility: AssetVisibility?, withCoordinates: kotlin.Boolean?, withPartners: kotlin.Boolean?, withStacked: kotlin.Boolean?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -173,9 +170,6 @@ public open class TimelineApi(basePath: kotlin.String = defaultBasePath, client:
                 }
                 if (bbox != null) {
                     put("bbox", listOf(bbox.toString()))
-                }
-                if (hasCoordinates != null) {
-                    put("hasCoordinates", listOf(hasCoordinates.toString()))
                 }
                 if (isFavorite != null) {
                     put("isFavorite", listOf(isFavorite.toString()))
@@ -237,7 +231,6 @@ public open class TimelineApi(basePath: kotlin.String = defaultBasePath, client:
      * Retrieve a list of all minimal time buckets.
      * @param albumId Filter assets belonging to a specific album (optional)
      * @param bbox Bounding box coordinates as west,south,east,north (WGS84) (optional)
-     * @param hasCoordinates Filter by GPS coordinates (true for assets with coordinates only, false for assets without) (optional)
      * @param isFavorite Filter by favorite status (true for favorites only, false for non-favorites only) (optional)
      * @param isTrashed Filter by trash status (true for trashed assets only, false for non-trashed only) (optional)
      * @param key  (optional)
@@ -260,8 +253,8 @@ public open class TimelineApi(basePath: kotlin.String = defaultBasePath, client:
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    public fun getTimeBuckets(albumId: java.util.UUID? = null, bbox: kotlin.String? = null, hasCoordinates: kotlin.Boolean? = null, isFavorite: kotlin.Boolean? = null, isTrashed: kotlin.Boolean? = null, key: kotlin.String? = null, order: AssetOrder? = null, orderBy: AssetOrderBy? = null, personId: java.util.UUID? = null, slug: kotlin.String? = null, tagId: java.util.UUID? = null, userId: java.util.UUID? = null, visibility: AssetVisibility? = null, withCoordinates: kotlin.Boolean? = null, withPartners: kotlin.Boolean? = null, withStacked: kotlin.Boolean? = null) : kotlin.collections.List<TimeBucketsResponseDto> {
-        val localVarResponse = getTimeBucketsWithHttpInfo(albumId = albumId, bbox = bbox, hasCoordinates = hasCoordinates, isFavorite = isFavorite, isTrashed = isTrashed, key = key, order = order, orderBy = orderBy, personId = personId, slug = slug, tagId = tagId, userId = userId, visibility = visibility, withCoordinates = withCoordinates, withPartners = withPartners, withStacked = withStacked)
+    public fun getTimeBuckets(albumId: java.util.UUID? = null, bbox: kotlin.String? = null, isFavorite: kotlin.Boolean? = null, isTrashed: kotlin.Boolean? = null, key: kotlin.String? = null, order: AssetOrder? = null, orderBy: AssetOrderBy? = null, personId: java.util.UUID? = null, slug: kotlin.String? = null, tagId: java.util.UUID? = null, userId: java.util.UUID? = null, visibility: AssetVisibility? = null, withCoordinates: kotlin.Boolean? = null, withPartners: kotlin.Boolean? = null, withStacked: kotlin.Boolean? = null) : kotlin.collections.List<TimeBucketsResponseDto> {
+        val localVarResponse = getTimeBucketsWithHttpInfo(albumId = albumId, bbox = bbox, isFavorite = isFavorite, isTrashed = isTrashed, key = key, order = order, orderBy = orderBy, personId = personId, slug = slug, tagId = tagId, userId = userId, visibility = visibility, withCoordinates = withCoordinates, withPartners = withPartners, withStacked = withStacked)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.collections.List<TimeBucketsResponseDto>
@@ -284,7 +277,6 @@ public open class TimelineApi(basePath: kotlin.String = defaultBasePath, client:
      * Retrieve a list of all minimal time buckets.
      * @param albumId Filter assets belonging to a specific album (optional)
      * @param bbox Bounding box coordinates as west,south,east,north (WGS84) (optional)
-     * @param hasCoordinates Filter by GPS coordinates (true for assets with coordinates only, false for assets without) (optional)
      * @param isFavorite Filter by favorite status (true for favorites only, false for non-favorites only) (optional)
      * @param isTrashed Filter by trash status (true for trashed assets only, false for non-trashed only) (optional)
      * @param key  (optional)
@@ -304,8 +296,8 @@ public open class TimelineApi(basePath: kotlin.String = defaultBasePath, client:
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    public fun getTimeBucketsWithHttpInfo(albumId: java.util.UUID?, bbox: kotlin.String?, hasCoordinates: kotlin.Boolean?, isFavorite: kotlin.Boolean?, isTrashed: kotlin.Boolean?, key: kotlin.String?, order: AssetOrder?, orderBy: AssetOrderBy?, personId: java.util.UUID?, slug: kotlin.String?, tagId: java.util.UUID?, userId: java.util.UUID?, visibility: AssetVisibility?, withCoordinates: kotlin.Boolean?, withPartners: kotlin.Boolean?, withStacked: kotlin.Boolean?) : ApiResponse<kotlin.collections.List<TimeBucketsResponseDto>?> {
-        val localVariableConfig = getTimeBucketsRequestConfig(albumId = albumId, bbox = bbox, hasCoordinates = hasCoordinates, isFavorite = isFavorite, isTrashed = isTrashed, key = key, order = order, orderBy = orderBy, personId = personId, slug = slug, tagId = tagId, userId = userId, visibility = visibility, withCoordinates = withCoordinates, withPartners = withPartners, withStacked = withStacked)
+    public fun getTimeBucketsWithHttpInfo(albumId: java.util.UUID?, bbox: kotlin.String?, isFavorite: kotlin.Boolean?, isTrashed: kotlin.Boolean?, key: kotlin.String?, order: AssetOrder?, orderBy: AssetOrderBy?, personId: java.util.UUID?, slug: kotlin.String?, tagId: java.util.UUID?, userId: java.util.UUID?, visibility: AssetVisibility?, withCoordinates: kotlin.Boolean?, withPartners: kotlin.Boolean?, withStacked: kotlin.Boolean?) : ApiResponse<kotlin.collections.List<TimeBucketsResponseDto>?> {
+        val localVariableConfig = getTimeBucketsRequestConfig(albumId = albumId, bbox = bbox, isFavorite = isFavorite, isTrashed = isTrashed, key = key, order = order, orderBy = orderBy, personId = personId, slug = slug, tagId = tagId, userId = userId, visibility = visibility, withCoordinates = withCoordinates, withPartners = withPartners, withStacked = withStacked)
 
         return request<Unit, kotlin.collections.List<TimeBucketsResponseDto>>(
             localVariableConfig
@@ -317,7 +309,6 @@ public open class TimelineApi(basePath: kotlin.String = defaultBasePath, client:
      *
      * @param albumId Filter assets belonging to a specific album (optional)
      * @param bbox Bounding box coordinates as west,south,east,north (WGS84) (optional)
-     * @param hasCoordinates Filter by GPS coordinates (true for assets with coordinates only, false for assets without) (optional)
      * @param isFavorite Filter by favorite status (true for favorites only, false for non-favorites only) (optional)
      * @param isTrashed Filter by trash status (true for trashed assets only, false for non-trashed only) (optional)
      * @param key  (optional)
@@ -333,7 +324,7 @@ public open class TimelineApi(basePath: kotlin.String = defaultBasePath, client:
      * @param withStacked Include stacked assets in the response. When true, only primary assets from stacks are returned. (optional)
      * @return RequestConfig
      */
-    public fun getTimeBucketsRequestConfig(albumId: java.util.UUID?, bbox: kotlin.String?, hasCoordinates: kotlin.Boolean?, isFavorite: kotlin.Boolean?, isTrashed: kotlin.Boolean?, key: kotlin.String?, order: AssetOrder?, orderBy: AssetOrderBy?, personId: java.util.UUID?, slug: kotlin.String?, tagId: java.util.UUID?, userId: java.util.UUID?, visibility: AssetVisibility?, withCoordinates: kotlin.Boolean?, withPartners: kotlin.Boolean?, withStacked: kotlin.Boolean?) : RequestConfig<Unit> {
+    public fun getTimeBucketsRequestConfig(albumId: java.util.UUID?, bbox: kotlin.String?, isFavorite: kotlin.Boolean?, isTrashed: kotlin.Boolean?, key: kotlin.String?, order: AssetOrder?, orderBy: AssetOrderBy?, personId: java.util.UUID?, slug: kotlin.String?, tagId: java.util.UUID?, userId: java.util.UUID?, visibility: AssetVisibility?, withCoordinates: kotlin.Boolean?, withPartners: kotlin.Boolean?, withStacked: kotlin.Boolean?) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -342,9 +333,6 @@ public open class TimelineApi(basePath: kotlin.String = defaultBasePath, client:
                 }
                 if (bbox != null) {
                     put("bbox", listOf(bbox.toString()))
-                }
-                if (hasCoordinates != null) {
-                    put("hasCoordinates", listOf(hasCoordinates.toString()))
                 }
                 if (isFavorite != null) {
                     put("isFavorite", listOf(isFavorite.toString()))

@@ -37,10 +37,10 @@ import kotlinx.serialization.encoding.Encoder
 
 /**
  * @param personId Person ID
- * @param role Access role
- * @param sharedBy The user that gave access to this person
+ * @param role
+ * @param sharedBy
  * @param sharedById User ID of the user that gave access to this person
- * @param sharedWith The user that was given access to this person
+ * @param sharedWith
  * @param sharedWithId User ID of the user that was given access to this person
  */
 @Serializable
@@ -51,11 +51,9 @@ public data class PersonUsersResponseDtoInner (
     @Contextual @SerialName(value = "personId")
     val personId: java.util.UUID,
 
-    /* Access role */
     @Contextual @SerialName(value = "role")
     val role: PersonUserRole,
 
-    /* The user that gave access to this person */
     @SerialName(value = "sharedBy")
     val sharedBy: UserResponseDto,
 
@@ -63,7 +61,6 @@ public data class PersonUsersResponseDtoInner (
     @Contextual @SerialName(value = "sharedById")
     val sharedById: java.util.UUID,
 
-    /* The user that was given access to this person */
     @SerialName(value = "sharedWith")
     val sharedWith: UserResponseDto,
 

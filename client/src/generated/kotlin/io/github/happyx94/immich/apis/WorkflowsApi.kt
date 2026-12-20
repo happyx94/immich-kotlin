@@ -625,7 +625,7 @@ public open class WorkflowsApi(basePath: kotlin.String = defaultBasePath, client
     }
 
     /**
-     * PATCH /workflows/{id}
+     * PUT /workflows/{id}
      * Update a workflow
      * Update the information of a specific workflow by its ID. This endpoint can be used to update the workflow name, description, trigger type, filters and actions order, etc.
      * @param id 
@@ -639,7 +639,9 @@ public open class WorkflowsApi(basePath: kotlin.String = defaultBasePath, client
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateWorkflow(id: java.util.UUID, workflowUpdateDto: WorkflowUpdateDto) : WorkflowResponseDto {
+        @Suppress("DEPRECATION")
         val localVarResponse = updateWorkflowWithHttpInfo(id = id, workflowUpdateDto = workflowUpdateDto)
 
         return when (localVarResponse.responseType) {
@@ -658,7 +660,7 @@ public open class WorkflowsApi(basePath: kotlin.String = defaultBasePath, client
     }
 
     /**
-     * PATCH /workflows/{id}
+     * PUT /workflows/{id}
      * Update a workflow
      * Update the information of a specific workflow by its ID. This endpoint can be used to update the workflow name, description, trigger type, filters and actions order, etc.
      * @param id 
@@ -669,7 +671,9 @@ public open class WorkflowsApi(basePath: kotlin.String = defaultBasePath, client
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateWorkflowWithHttpInfo(id: java.util.UUID, workflowUpdateDto: WorkflowUpdateDto) : ApiResponse<WorkflowResponseDto?> {
+        @Suppress("DEPRECATION")
         val localVariableConfig = updateWorkflowRequestConfig(id = id, workflowUpdateDto = workflowUpdateDto)
 
         return request<WorkflowUpdateDto, WorkflowResponseDto>(
@@ -684,6 +688,7 @@ public open class WorkflowsApi(basePath: kotlin.String = defaultBasePath, client
      * @param workflowUpdateDto 
      * @return RequestConfig
      */
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateWorkflowRequestConfig(id: java.util.UUID, workflowUpdateDto: WorkflowUpdateDto) : RequestConfig<WorkflowUpdateDto> {
         val localVariableBody = workflowUpdateDto
         val localVariableQuery: MultiValueMap = mutableMapOf()
@@ -692,7 +697,7 @@ public open class WorkflowsApi(basePath: kotlin.String = defaultBasePath, client
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
-            method = RequestMethod.PATCH,
+            method = RequestMethod.PUT,
             path = "/workflows/{id}".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,

@@ -23,7 +23,6 @@
 
 package io.github.happyx94.immich.models
 
-import io.github.happyx94.immich.models.AdminConfigAppriseDto
 import io.github.happyx94.immich.models.AdminConfigSmtpDto
 
 import kotlinx.serialization.Serializable
@@ -36,15 +35,11 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 /**
- * @param apprise
  * @param smtp
  */
 @Serializable
 
 public data class AdminConfigNotificationsDto (
-
-    @SerialName(value = "apprise")
-    val apprise: AdminConfigAppriseDto,
 
     @SerialName(value = "smtp")
     val smtp: AdminConfigSmtpDto

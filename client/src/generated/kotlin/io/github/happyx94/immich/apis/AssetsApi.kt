@@ -1684,7 +1684,7 @@ public open class AssetsApi(basePath: kotlin.String = defaultBasePath, client: C
     }
 
     /**
-     * PATCH /assets/{id}
+     * PUT /assets/{id}
      * Update an asset
      * Update information of a specific asset.
      * @param id 
@@ -1698,7 +1698,9 @@ public open class AssetsApi(basePath: kotlin.String = defaultBasePath, client: C
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateAsset(id: java.util.UUID, updateAssetDto: UpdateAssetDto) : AssetResponseDto {
+        @Suppress("DEPRECATION")
         val localVarResponse = updateAssetWithHttpInfo(id = id, updateAssetDto = updateAssetDto)
 
         return when (localVarResponse.responseType) {
@@ -1717,7 +1719,7 @@ public open class AssetsApi(basePath: kotlin.String = defaultBasePath, client: C
     }
 
     /**
-     * PATCH /assets/{id}
+     * PUT /assets/{id}
      * Update an asset
      * Update information of a specific asset.
      * @param id 
@@ -1728,7 +1730,9 @@ public open class AssetsApi(basePath: kotlin.String = defaultBasePath, client: C
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateAssetWithHttpInfo(id: java.util.UUID, updateAssetDto: UpdateAssetDto) : ApiResponse<AssetResponseDto?> {
+        @Suppress("DEPRECATION")
         val localVariableConfig = updateAssetRequestConfig(id = id, updateAssetDto = updateAssetDto)
 
         return request<UpdateAssetDto, AssetResponseDto>(
@@ -1743,6 +1747,7 @@ public open class AssetsApi(basePath: kotlin.String = defaultBasePath, client: C
      * @param updateAssetDto 
      * @return RequestConfig
      */
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateAssetRequestConfig(id: java.util.UUID, updateAssetDto: UpdateAssetDto) : RequestConfig<UpdateAssetDto> {
         val localVariableBody = updateAssetDto
         val localVariableQuery: MultiValueMap = mutableMapOf()
@@ -1751,7 +1756,7 @@ public open class AssetsApi(basePath: kotlin.String = defaultBasePath, client: C
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
-            method = RequestMethod.PATCH,
+            method = RequestMethod.PUT,
             path = "/assets/{id}".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
@@ -1838,7 +1843,7 @@ public open class AssetsApi(basePath: kotlin.String = defaultBasePath, client: C
     }
 
     /**
-     * PATCH /assets
+     * PUT /assets
      * Update assets
      * Updates multiple assets at the same time.
      * @param assetBulkUpdateDto 
@@ -1850,7 +1855,9 @@ public open class AssetsApi(basePath: kotlin.String = defaultBasePath, client: C
      * @throws ServerException If the API returns a server error response
      */
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateAssets(assetBulkUpdateDto: AssetBulkUpdateDto) : Unit {
+        @Suppress("DEPRECATION")
         val localVarResponse = updateAssetsWithHttpInfo(assetBulkUpdateDto = assetBulkUpdateDto)
 
         return when (localVarResponse.responseType) {
@@ -1869,7 +1876,7 @@ public open class AssetsApi(basePath: kotlin.String = defaultBasePath, client: C
     }
 
     /**
-     * PATCH /assets
+     * PUT /assets
      * Update assets
      * Updates multiple assets at the same time.
      * @param assetBulkUpdateDto 
@@ -1878,7 +1885,9 @@ public open class AssetsApi(basePath: kotlin.String = defaultBasePath, client: C
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateAssetsWithHttpInfo(assetBulkUpdateDto: AssetBulkUpdateDto) : ApiResponse<Unit?> {
+        @Suppress("DEPRECATION")
         val localVariableConfig = updateAssetsRequestConfig(assetBulkUpdateDto = assetBulkUpdateDto)
 
         return request<AssetBulkUpdateDto, Unit>(
@@ -1892,6 +1901,7 @@ public open class AssetsApi(basePath: kotlin.String = defaultBasePath, client: C
      * @param assetBulkUpdateDto 
      * @return RequestConfig
      */
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateAssetsRequestConfig(assetBulkUpdateDto: AssetBulkUpdateDto) : RequestConfig<AssetBulkUpdateDto> {
         val localVariableBody = assetBulkUpdateDto
         val localVariableQuery: MultiValueMap = mutableMapOf()
@@ -1900,7 +1910,7 @@ public open class AssetsApi(basePath: kotlin.String = defaultBasePath, client: C
         
 
         return RequestConfig(
-            method = RequestMethod.PATCH,
+            method = RequestMethod.PUT,
             path = "/assets",
             query = localVariableQuery,
             headers = localVariableHeaders,

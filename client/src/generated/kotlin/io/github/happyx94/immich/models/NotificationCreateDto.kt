@@ -58,7 +58,7 @@ public data class NotificationCreateDto (
 
     /* Additional notification data */
     @Contextual @SerialName(value = "data")
-    val `data`: kotlin.collections.Map<kotlin.String, kotlinx.serialization.json.JsonElement?>? = null,
+    val `data`: kotlin.collections.Map<kotlin.String, kotlinx.serialization.json.JsonElement>? = null,
 
     /* Notification description */
     @SerialName(value = "description")

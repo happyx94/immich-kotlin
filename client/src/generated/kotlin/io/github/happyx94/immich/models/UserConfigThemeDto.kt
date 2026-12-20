@@ -34,20 +34,15 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 /**
- * @param enabled Whether the Apprise configuration set by the administrator can be used
- * @param tags Tags in that configuration
+ * @param customCss Custom CSS for theming
  */
 @Serializable
 
-public data class AppriseTagsResponseDto (
+public data class UserConfigThemeDto (
 
-    /* Whether the Apprise configuration set by the administrator can be used */
-    @SerialName(value = "enabled")
-    val enabled: kotlin.Boolean,
-
-    /* Tags in that configuration */
-    @SerialName(value = "tags")
-    val tags: kotlin.collections.List<kotlin.String>
+    /* Custom CSS for theming */
+    @SerialName(value = "customCss")
+    val customCss: kotlin.String
 
 ) {
 

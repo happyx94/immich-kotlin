@@ -36,7 +36,7 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 /**
- * @param role Role that should be applied
+ * @param role
  * @param sharedWithIds User IDs that should be given access to the person
  * @param personIds Person IDs, required when type is omitted
  * @param type
@@ -45,7 +45,6 @@ import kotlinx.serialization.encoding.Encoder
 
 public data class PeopleUsersUpsertDto (
 
-    /* Role that should be applied */
     @Contextual @SerialName(value = "role")
     val role: PersonUserRole,
 

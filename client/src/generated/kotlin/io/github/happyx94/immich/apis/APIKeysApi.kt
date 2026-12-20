@@ -490,7 +490,7 @@ public open class APIKeysApi(basePath: kotlin.String = defaultBasePath, client: 
     }
 
     /**
-     * PATCH /api-keys/{id}
+     * PUT /api-keys/{id}
      * Update an API key
      * Updates the name and permissions of an API key by its ID. The current user must own this API key.
      * @param id 
@@ -504,7 +504,9 @@ public open class APIKeysApi(basePath: kotlin.String = defaultBasePath, client: 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateApiKey(id: java.util.UUID, apiKeyUpdateDto: ApiKeyUpdateDto) : ApiKeyResponseDto {
+        @Suppress("DEPRECATION")
         val localVarResponse = updateApiKeyWithHttpInfo(id = id, apiKeyUpdateDto = apiKeyUpdateDto)
 
         return when (localVarResponse.responseType) {
@@ -523,7 +525,7 @@ public open class APIKeysApi(basePath: kotlin.String = defaultBasePath, client: 
     }
 
     /**
-     * PATCH /api-keys/{id}
+     * PUT /api-keys/{id}
      * Update an API key
      * Updates the name and permissions of an API key by its ID. The current user must own this API key.
      * @param id 
@@ -534,7 +536,9 @@ public open class APIKeysApi(basePath: kotlin.String = defaultBasePath, client: 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateApiKeyWithHttpInfo(id: java.util.UUID, apiKeyUpdateDto: ApiKeyUpdateDto) : ApiResponse<ApiKeyResponseDto?> {
+        @Suppress("DEPRECATION")
         val localVariableConfig = updateApiKeyRequestConfig(id = id, apiKeyUpdateDto = apiKeyUpdateDto)
 
         return request<ApiKeyUpdateDto, ApiKeyResponseDto>(
@@ -549,6 +553,7 @@ public open class APIKeysApi(basePath: kotlin.String = defaultBasePath, client: 
      * @param apiKeyUpdateDto 
      * @return RequestConfig
      */
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateApiKeyRequestConfig(id: java.util.UUID, apiKeyUpdateDto: ApiKeyUpdateDto) : RequestConfig<ApiKeyUpdateDto> {
         val localVariableBody = apiKeyUpdateDto
         val localVariableQuery: MultiValueMap = mutableMapOf()
@@ -557,7 +562,7 @@ public open class APIKeysApi(basePath: kotlin.String = defaultBasePath, client: 
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
-            method = RequestMethod.PATCH,
+            method = RequestMethod.PUT,
             path = "/api-keys/{id}".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,

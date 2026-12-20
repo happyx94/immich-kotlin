@@ -687,7 +687,7 @@ public open class MemoriesApi(basePath: kotlin.String = defaultBasePath, client:
     }
 
     /**
-     * PATCH /memories/{id}
+     * PUT /memories/{id}
      * Update a memory
      * Update an existing memory by its ID.
      * @param id 
@@ -701,7 +701,9 @@ public open class MemoriesApi(basePath: kotlin.String = defaultBasePath, client:
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateMemory(id: java.util.UUID, memoryUpdateDto: MemoryUpdateDto) : MemoryResponseDto {
+        @Suppress("DEPRECATION")
         val localVarResponse = updateMemoryWithHttpInfo(id = id, memoryUpdateDto = memoryUpdateDto)
 
         return when (localVarResponse.responseType) {
@@ -720,7 +722,7 @@ public open class MemoriesApi(basePath: kotlin.String = defaultBasePath, client:
     }
 
     /**
-     * PATCH /memories/{id}
+     * PUT /memories/{id}
      * Update a memory
      * Update an existing memory by its ID.
      * @param id 
@@ -731,7 +733,9 @@ public open class MemoriesApi(basePath: kotlin.String = defaultBasePath, client:
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateMemoryWithHttpInfo(id: java.util.UUID, memoryUpdateDto: MemoryUpdateDto) : ApiResponse<MemoryResponseDto?> {
+        @Suppress("DEPRECATION")
         val localVariableConfig = updateMemoryRequestConfig(id = id, memoryUpdateDto = memoryUpdateDto)
 
         return request<MemoryUpdateDto, MemoryResponseDto>(
@@ -746,6 +750,7 @@ public open class MemoriesApi(basePath: kotlin.String = defaultBasePath, client:
      * @param memoryUpdateDto 
      * @return RequestConfig
      */
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateMemoryRequestConfig(id: java.util.UUID, memoryUpdateDto: MemoryUpdateDto) : RequestConfig<MemoryUpdateDto> {
         val localVariableBody = memoryUpdateDto
         val localVariableQuery: MultiValueMap = mutableMapOf()
@@ -754,7 +759,7 @@ public open class MemoriesApi(basePath: kotlin.String = defaultBasePath, client:
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
-            method = RequestMethod.PATCH,
+            method = RequestMethod.PUT,
             path = "/memories/{id}".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,

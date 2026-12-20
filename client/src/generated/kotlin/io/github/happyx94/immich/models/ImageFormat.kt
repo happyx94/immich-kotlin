@@ -36,16 +36,13 @@ import kotlinx.serialization.encoding.Encoder
 /**
  * Image format
  *
- * Values: jpeg,jxl,webp,unknown_default_open_api
+ * Values: jpeg,webp,unknown_default_open_api
  */
 @Serializable(with = ImageFormatSerializer::class)
 public enum class ImageFormat(public val value: kotlin.String) {
 
     @SerialName(value = "jpeg")
     jpeg("jpeg"),
-
-    @SerialName(value = "jxl")
-    jxl("jxl"),
 
     @SerialName(value = "webp")
     webp("webp"),

@@ -24,6 +24,7 @@
 package io.github.happyx94.immich.models
 
 import io.github.happyx94.immich.models.AssetResponseDto
+import io.github.happyx94.immich.models.SearchFacetResponseDto
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
@@ -36,9 +37,11 @@ import kotlinx.serialization.encoding.Encoder
 
 /**
  * @param count Number of assets in this page
+ * @param facets
  * @param items
  * @param nextCursor Cursor for the next page of results
  * @param nextPage Next page token
+ * @param total Total number of matching assets
  */
 @Serializable
 
@@ -47,6 +50,9 @@ public data class SearchAssetResponseDto (
     /* Number of assets in this page */
     @SerialName(value = "count")
     val count: kotlin.Long,
+
+    @SerialName(value = "facets")
+    val facets: kotlin.collections.List<SearchFacetResponseDto>,
 
     @SerialName(value = "items")
     val items: kotlin.collections.List<AssetResponseDto>,
@@ -58,7 +64,11 @@ public data class SearchAssetResponseDto (
     /* Next page token */
     @SerialName(value = "nextPage")
     @Deprecated(message = "This property is deprecated.")
-    val nextPage: kotlin.String?
+    val nextPage: kotlin.String?,
+
+    /* Total number of matching assets */
+    @SerialName(value = "total")
+    val total: kotlin.Long
 
 ) {
 

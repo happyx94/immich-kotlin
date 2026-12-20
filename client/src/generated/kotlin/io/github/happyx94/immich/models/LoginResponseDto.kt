@@ -61,11 +61,11 @@ public data class LoginResponseDto (
 
     /* User name */
     @SerialName(value = "name")
-    val name: kotlin.String?,
+    val name: kotlin.String,
 
     /* Profile image path */
     @SerialName(value = "profileImagePath")
-    val profileImagePath: kotlin.String?,
+    val profileImagePath: kotlin.String,
 
     /* Should change password */
     @SerialName(value = "shouldChangePassword")

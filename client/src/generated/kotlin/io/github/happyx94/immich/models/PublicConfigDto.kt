@@ -23,12 +23,10 @@
 
 package io.github.happyx94.immich.models
 
-import io.github.happyx94.immich.models.PublicConfigFFmpegDto
-import io.github.happyx94.immich.models.PublicConfigMapDto
 import io.github.happyx94.immich.models.PublicConfigOAuthDto
-import io.github.happyx94.immich.models.PublicConfigPasskeyDto
 import io.github.happyx94.immich.models.PublicConfigPasswordLoginDto
 import io.github.happyx94.immich.models.PublicConfigServerDto
+import io.github.happyx94.immich.models.PublicConfigThemeDto
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
@@ -42,34 +40,26 @@ import kotlinx.serialization.encoding.Encoder
 /**
  * Configuration properties that are visible to everyone
  *
- * @param ffmpeg
- * @param map
  * @param oauth
- * @param passkey
  * @param passwordLogin
  * @param server
+ * @param theme
  */
 @Serializable
 
 public data class PublicConfigDto (
 
-    @SerialName(value = "ffmpeg")
-    val ffmpeg: PublicConfigFFmpegDto,
-
-    @SerialName(value = "map")
-    val map: PublicConfigMapDto,
-
     @SerialName(value = "oauth")
     val oauth: PublicConfigOAuthDto,
-
-    @SerialName(value = "passkey")
-    val passkey: PublicConfigPasskeyDto,
 
     @SerialName(value = "passwordLogin")
     val passwordLogin: PublicConfigPasswordLoginDto,
 
     @SerialName(value = "server")
-    val server: PublicConfigServerDto
+    val server: PublicConfigServerDto,
+
+    @SerialName(value = "theme")
+    val theme: PublicConfigThemeDto
 
 ) {
 

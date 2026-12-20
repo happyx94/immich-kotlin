@@ -46,7 +46,6 @@ import kotlinx.serialization.encoding.Encoder
  * @param hasSharedLink Has shared link
  * @param id Album ID
  * @param isActivityEnabled Activity feed enabled
- * @param isPinned Is album pinned
  * @param shared Is shared album
  * @param updatedAt Last update date
  * @param contributorCounts
@@ -81,7 +80,7 @@ public data class AlbumResponseDto (
 
     /* Album description */
     @SerialName(value = "description")
-    val description: kotlin.String?,
+    val description: kotlin.String,
 
     /* Has shared link */
     @SerialName(value = "hasSharedLink")
@@ -94,10 +93,6 @@ public data class AlbumResponseDto (
     /* Activity feed enabled */
     @SerialName(value = "isActivityEnabled")
     val isActivityEnabled: kotlin.Boolean,
-
-    /* Is album pinned */
-    @SerialName(value = "isPinned")
-    val isPinned: kotlin.Boolean,
 
     /* Is shared album */
     @SerialName(value = "shared")

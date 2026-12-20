@@ -37,8 +37,6 @@ import kotlinx.serialization.encoding.Encoder
 /**
  * @param action
  * @param restoreBackupFilename Restore backup filename
- * @param rollbackRepositoryId Rollback repository ID
- * @param rollbackSnapshotId Rollback snapshot ID
  */
 @Serializable
 
@@ -49,15 +47,7 @@ public data class SetMaintenanceModeDto (
 
     /* Restore backup filename */
     @SerialName(value = "restoreBackupFilename")
-    val restoreBackupFilename: kotlin.String? = null,
-
-    /* Rollback repository ID */
-    @SerialName(value = "rollbackRepositoryId")
-    val rollbackRepositoryId: kotlin.String? = null,
-
-    /* Rollback snapshot ID */
-    @SerialName(value = "rollbackSnapshotId")
-    val rollbackSnapshotId: kotlin.String? = null
+    val restoreBackupFilename: kotlin.String? = null
 
 ) {
 

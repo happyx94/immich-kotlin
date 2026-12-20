@@ -198,7 +198,6 @@ public data class RandomSearchDto (
     val trashedBefore: java.time.OffsetDateTime? = null,
 
     @Contextual @SerialName(value = "type")
-    @Deprecated(message = "This property is deprecated.")
     val type: AssetTypeEnum? = null,
 
     /* Filter by update date (after) */
@@ -212,7 +211,6 @@ public data class RandomSearchDto (
     val updatedBefore: java.time.OffsetDateTime? = null,
 
     @Contextual @SerialName(value = "visibility")
-    @Deprecated(message = "This property is deprecated.")
     val visibility: AssetVisibility? = null,
 
     /* Include deleted assets */

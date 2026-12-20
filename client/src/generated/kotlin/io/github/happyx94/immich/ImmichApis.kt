@@ -25,7 +25,6 @@ import io.github.happyx94.immich.apis.MemoriesApi
 import io.github.happyx94.immich.apis.NotificationsAdminApi
 import io.github.happyx94.immich.apis.NotificationsApi
 import io.github.happyx94.immich.apis.PartnersApi
-import io.github.happyx94.immich.apis.PasskeysApi
 import io.github.happyx94.immich.apis.PeopleApi
 import io.github.happyx94.immich.apis.PluginsApi
 import io.github.happyx94.immich.apis.QueuesApi
@@ -40,7 +39,6 @@ import io.github.happyx94.immich.apis.SystemMetadataApi
 import io.github.happyx94.immich.apis.TagsApi
 import io.github.happyx94.immich.apis.TimelineApi
 import io.github.happyx94.immich.apis.TrashApi
-import io.github.happyx94.immich.apis.UploadApi
 import io.github.happyx94.immich.apis.UsersAdminApi
 import io.github.happyx94.immich.apis.UsersApi
 import io.github.happyx94.immich.apis.ViewsApi
@@ -118,9 +116,6 @@ public val ImmichClient.notifications: NotificationsApi get() = NotificationsApi
 /** [PartnersApi] bound to this client's base URL and authentication. */
 public val ImmichClient.partners: PartnersApi get() = PartnersApi(baseUrl, httpClient)
 
-/** [PasskeysApi] bound to this client's base URL and authentication. */
-public val ImmichClient.passkeys: PasskeysApi get() = PasskeysApi(baseUrl, httpClient)
-
 /** [PeopleApi] bound to this client's base URL and authentication. */
 public val ImmichClient.people: PeopleApi get() = PeopleApi(baseUrl, httpClient)
 
@@ -162,9 +157,6 @@ public val ImmichClient.timeline: TimelineApi get() = TimelineApi(baseUrl, httpC
 
 /** [TrashApi] bound to this client's base URL and authentication. */
 public val ImmichClient.trash: TrashApi get() = TrashApi(baseUrl, httpClient)
-
-/** [UploadApi] bound to this client's base URL and authentication. */
-public val ImmichClient.upload: UploadApi get() = UploadApi(baseUrl, httpClient)
 
 /** [UsersAdminApi] bound to this client's base URL and authentication. */
 public val ImmichClient.usersAdmin: UsersAdminApi get() = UsersAdminApi(baseUrl, httpClient)

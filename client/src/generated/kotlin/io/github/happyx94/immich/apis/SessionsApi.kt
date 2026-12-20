@@ -413,7 +413,7 @@ public open class SessionsApi(basePath: kotlin.String = defaultBasePath, client:
     }
 
     /**
-     * PATCH /sessions/{id}
+     * PUT /sessions/{id}
      * Update a session
      * Update a specific session identified by id.
      * @param id 
@@ -427,7 +427,9 @@ public open class SessionsApi(basePath: kotlin.String = defaultBasePath, client:
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateSession(id: java.util.UUID, sessionUpdateDto: SessionUpdateDto) : SessionResponseDto {
+        @Suppress("DEPRECATION")
         val localVarResponse = updateSessionWithHttpInfo(id = id, sessionUpdateDto = sessionUpdateDto)
 
         return when (localVarResponse.responseType) {
@@ -446,7 +448,7 @@ public open class SessionsApi(basePath: kotlin.String = defaultBasePath, client:
     }
 
     /**
-     * PATCH /sessions/{id}
+     * PUT /sessions/{id}
      * Update a session
      * Update a specific session identified by id.
      * @param id 
@@ -457,7 +459,9 @@ public open class SessionsApi(basePath: kotlin.String = defaultBasePath, client:
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateSessionWithHttpInfo(id: java.util.UUID, sessionUpdateDto: SessionUpdateDto) : ApiResponse<SessionResponseDto?> {
+        @Suppress("DEPRECATION")
         val localVariableConfig = updateSessionRequestConfig(id = id, sessionUpdateDto = sessionUpdateDto)
 
         return request<SessionUpdateDto, SessionResponseDto>(
@@ -472,6 +476,7 @@ public open class SessionsApi(basePath: kotlin.String = defaultBasePath, client:
      * @param sessionUpdateDto 
      * @return RequestConfig
      */
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateSessionRequestConfig(id: java.util.UUID, sessionUpdateDto: SessionUpdateDto) : RequestConfig<SessionUpdateDto> {
         val localVariableBody = sessionUpdateDto
         val localVariableQuery: MultiValueMap = mutableMapOf()
@@ -480,7 +485,7 @@ public open class SessionsApi(basePath: kotlin.String = defaultBasePath, client:
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
-            method = RequestMethod.PATCH,
+            method = RequestMethod.PUT,
             path = "/sessions/{id}".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,

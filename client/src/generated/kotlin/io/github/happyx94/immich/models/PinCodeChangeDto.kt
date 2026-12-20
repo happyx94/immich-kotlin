@@ -34,15 +34,15 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 /**
- * @param newPinCode New PIN code (6 digits)
+ * @param newPinCode New PIN code (4-6 digits)
  * @param password User password (required if PIN code is not provided)
- * @param pinCode New PIN code (6 digits)
+ * @param pinCode New PIN code (4-6 digits)
  */
 @Serializable
 
 public data class PinCodeChangeDto (
 
-    /* New PIN code (6 digits) */
+    /* New PIN code (4-6 digits) */
     @SerialName(value = "newPinCode")
     val newPinCode: kotlin.String,
 
@@ -50,7 +50,7 @@ public data class PinCodeChangeDto (
     @SerialName(value = "password")
     val password: kotlin.String? = null,
 
-    /* New PIN code (6 digits) */
+    /* New PIN code (4-6 digits) */
     @SerialName(value = "pinCode")
     val pinCode: kotlin.String? = null
 

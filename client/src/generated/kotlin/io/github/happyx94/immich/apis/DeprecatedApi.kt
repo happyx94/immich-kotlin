@@ -28,20 +28,41 @@ import okhttp3.Call
 import okhttp3.HttpUrl
 
 import io.github.happyx94.immich.models.AdminConfigDto
+import io.github.happyx94.immich.models.ApiKeyResponseDto
+import io.github.happyx94.immich.models.ApiKeyUpdateDto
+import io.github.happyx94.immich.models.AssetBulkUpdateDto
 import io.github.happyx94.immich.models.AssetResponseDto
 import io.github.happyx94.immich.models.AssetTypeEnum
 import io.github.happyx94.immich.models.AssetVisibility
 import io.github.happyx94.immich.models.BulkIdResponseDto
+import io.github.happyx94.immich.models.LibraryResponseDto
+import io.github.happyx94.immich.models.MemoryResponseDto
+import io.github.happyx94.immich.models.MemoryUpdateDto
 import io.github.happyx94.immich.models.MergePersonDto
+import io.github.happyx94.immich.models.PartnerResponseDto
+import io.github.happyx94.immich.models.PersonResponseDto
+import io.github.happyx94.immich.models.PersonUpdateDto
 import io.github.happyx94.immich.models.QueueCommandDto
 import io.github.happyx94.immich.models.QueueName
 import io.github.happyx94.immich.models.QueueResponseLegacyDto
 import io.github.happyx94.immich.models.QueuesResponseLegacyDto
 import io.github.happyx94.immich.models.ServerConfigDto
 import io.github.happyx94.immich.models.ServerFeaturesDto
-import io.github.happyx94.immich.models.SystemConfigTemplateStorageOptionDto
-import io.github.happyx94.immich.models.TemplateDto
-import io.github.happyx94.immich.models.TemplateResponseDto
+import io.github.happyx94.immich.models.SessionResponseDto
+import io.github.happyx94.immich.models.SessionUpdateDto
+import io.github.happyx94.immich.models.StackResponseDto
+import io.github.happyx94.immich.models.StackUpdateDto
+import io.github.happyx94.immich.models.TagResponseDto
+import io.github.happyx94.immich.models.TagUpdateDto
+import io.github.happyx94.immich.models.UpdateAssetDto
+import io.github.happyx94.immich.models.UpdateLibraryDto
+import io.github.happyx94.immich.models.UserAdminResponseDto
+import io.github.happyx94.immich.models.UserAdminUpdateDto
+import io.github.happyx94.immich.models.UserPreferencesResponseDto
+import io.github.happyx94.immich.models.UserPreferencesUpdateDto
+import io.github.happyx94.immich.models.UserUpdateMeDto
+import io.github.happyx94.immich.models.WorkflowResponseDto
+import io.github.happyx94.immich.models.WorkflowUpdateDto
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -67,6 +88,84 @@ public open class DeprecatedApi(basePath: kotlin.String = defaultBasePath, clien
         public val defaultBasePath: String by lazy {
             System.getProperties().getProperty(ApiClient.BASE_URL_KEY, "/api")
         }
+    }
+
+    /**
+     * POST /partners/{id}
+     * Create a partner
+     * Create a new partner to share assets with.
+     * @param id 
+     * @return PartnerResponseDto
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun createPartnerDeprecated(id: java.util.UUID) : PartnerResponseDto {
+        @Suppress("DEPRECATION")
+        val localVarResponse = createPartnerDeprecatedWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as PartnerResponseDto
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /partners/{id}
+     * Create a partner
+     * Create a new partner to share assets with.
+     * @param id 
+     * @return ApiResponse<PartnerResponseDto?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun createPartnerDeprecatedWithHttpInfo(id: java.util.UUID) : ApiResponse<PartnerResponseDto?> {
+        @Suppress("DEPRECATION")
+        val localVariableConfig = createPartnerDeprecatedRequestConfig(id = id)
+
+        return request<Unit, PartnerResponseDto>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation createPartnerDeprecated
+     *
+     * @param id 
+     * @return RequestConfig
+     */
+    @Deprecated(message = "This operation is deprecated.")
+    public fun createPartnerDeprecatedRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/partners/{id}".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
     }
 
     /**
@@ -212,88 +311,6 @@ public open class DeprecatedApi(basePath: kotlin.String = defaultBasePath, clien
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/system-config/defaults",
-            query = localVariableQuery,
-            headers = localVariableHeaders,
-            requiresAuthentication = true,
-            body = localVariableBody
-        )
-    }
-
-    /**
-     * POST /admin/notifications/templates/{name}
-     * Render email template
-     * Retrieve a preview of the provided email template.
-     * @param name 
-     * @param templateDto 
-     * @return TemplateResponseDto
-     * @throws IllegalStateException If the request is not correctly configured
-     * @throws IOException Rethrows the OkHttp execute method exception
-     * @throws UnsupportedOperationException If the API returns an informational or redirection response
-     * @throws ClientException If the API returns a client error response
-     * @throws ServerException If the API returns a server error response
-     */
-    @Suppress("UNCHECKED_CAST")
-    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    @Deprecated(message = "This operation is deprecated.")
-    public fun getNotificationTemplateAdmin(name: kotlin.String, templateDto: TemplateDto) : TemplateResponseDto {
-        @Suppress("DEPRECATION")
-        val localVarResponse = getNotificationTemplateAdminWithHttpInfo(name = name, templateDto = templateDto)
-
-        return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as TemplateResponseDto
-            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
-            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
-            ResponseType.ClientError -> {
-                val localVarError = localVarResponse as ClientError<*>
-                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
-            }
-            ResponseType.ServerError -> {
-                val localVarError = localVarResponse as ServerError<*>
-                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
-            }
-        }
-    }
-
-    /**
-     * POST /admin/notifications/templates/{name}
-     * Render email template
-     * Retrieve a preview of the provided email template.
-     * @param name 
-     * @param templateDto 
-     * @return ApiResponse<TemplateResponseDto?>
-     * @throws IllegalStateException If the request is not correctly configured
-     * @throws IOException Rethrows the OkHttp execute method exception
-     */
-    @Suppress("UNCHECKED_CAST")
-    @Throws(IllegalStateException::class, IOException::class)
-    @Deprecated(message = "This operation is deprecated.")
-    public fun getNotificationTemplateAdminWithHttpInfo(name: kotlin.String, templateDto: TemplateDto) : ApiResponse<TemplateResponseDto?> {
-        @Suppress("DEPRECATION")
-        val localVariableConfig = getNotificationTemplateAdminRequestConfig(name = name, templateDto = templateDto)
-
-        return request<TemplateDto, TemplateResponseDto>(
-            localVariableConfig
-        )
-    }
-
-    /**
-     * To obtain the request config of the operation getNotificationTemplateAdmin
-     *
-     * @param name 
-     * @param templateDto 
-     * @return RequestConfig
-     */
-    @Deprecated(message = "This operation is deprecated.")
-    public fun getNotificationTemplateAdminRequestConfig(name: kotlin.String, templateDto: TemplateDto) : RequestConfig<TemplateDto> {
-        val localVariableBody = templateDto
-        val localVariableQuery: MultiValueMap = mutableMapOf()
-        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
-        localVariableHeaders["Content-Type"] = "application/json"
-        localVariableHeaders["Accept"] = "application/json"
-
-        return RequestConfig(
-            method = RequestMethod.POST,
-            path = "/admin/notifications/templates/{name}".replace("{"+"name"+"}", encodeURIComponent(name.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,
@@ -522,81 +539,6 @@ public open class DeprecatedApi(basePath: kotlin.String = defaultBasePath, clien
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = false,
-            body = localVariableBody
-        )
-    }
-
-    /**
-     * GET /system-config/storage-template-options
-     * Get storage template options
-     * Retrieve exemplary storage template options.
-     * @return SystemConfigTemplateStorageOptionDto
-     * @throws IllegalStateException If the request is not correctly configured
-     * @throws IOException Rethrows the OkHttp execute method exception
-     * @throws UnsupportedOperationException If the API returns an informational or redirection response
-     * @throws ClientException If the API returns a client error response
-     * @throws ServerException If the API returns a server error response
-     */
-    @Suppress("UNCHECKED_CAST")
-    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    @Deprecated(message = "This operation is deprecated.")
-    public fun getStorageTemplateOptions() : SystemConfigTemplateStorageOptionDto {
-        @Suppress("DEPRECATION")
-        val localVarResponse = getStorageTemplateOptionsWithHttpInfo()
-
-        return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as SystemConfigTemplateStorageOptionDto
-            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
-            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
-            ResponseType.ClientError -> {
-                val localVarError = localVarResponse as ClientError<*>
-                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
-            }
-            ResponseType.ServerError -> {
-                val localVarError = localVarResponse as ServerError<*>
-                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
-            }
-        }
-    }
-
-    /**
-     * GET /system-config/storage-template-options
-     * Get storage template options
-     * Retrieve exemplary storage template options.
-     * @return ApiResponse<SystemConfigTemplateStorageOptionDto?>
-     * @throws IllegalStateException If the request is not correctly configured
-     * @throws IOException Rethrows the OkHttp execute method exception
-     */
-    @Suppress("UNCHECKED_CAST")
-    @Throws(IllegalStateException::class, IOException::class)
-    @Deprecated(message = "This operation is deprecated.")
-    public fun getStorageTemplateOptionsWithHttpInfo() : ApiResponse<SystemConfigTemplateStorageOptionDto?> {
-        @Suppress("DEPRECATION")
-        val localVariableConfig = getStorageTemplateOptionsRequestConfig()
-
-        return request<Unit, SystemConfigTemplateStorageOptionDto>(
-            localVariableConfig
-        )
-    }
-
-    /**
-     * To obtain the request config of the operation getStorageTemplateOptions
-     *
-     * @return RequestConfig
-     */
-    @Deprecated(message = "This operation is deprecated.")
-    public fun getStorageTemplateOptionsRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
-        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
-        localVariableHeaders["Accept"] = "application/json"
-
-        return RequestConfig(
-            method = RequestMethod.GET,
-            path = "/system-config/storage-template-options",
-            query = localVariableQuery,
-            headers = localVariableHeaders,
-            requiresAuthentication = true,
             body = localVariableBody
         )
     }
@@ -1029,6 +971,247 @@ public open class DeprecatedApi(basePath: kotlin.String = defaultBasePath, clien
     }
 
     /**
+     * PUT /api-keys/{id}
+     * Update an API key
+     * Updates the name and permissions of an API key by its ID. The current user must own this API key.
+     * @param id 
+     * @param apiKeyUpdateDto 
+     * @return ApiKeyResponseDto
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateApiKey(id: java.util.UUID, apiKeyUpdateDto: ApiKeyUpdateDto) : ApiKeyResponseDto {
+        @Suppress("DEPRECATION")
+        val localVarResponse = updateApiKeyWithHttpInfo(id = id, apiKeyUpdateDto = apiKeyUpdateDto)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ApiKeyResponseDto
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * PUT /api-keys/{id}
+     * Update an API key
+     * Updates the name and permissions of an API key by its ID. The current user must own this API key.
+     * @param id 
+     * @param apiKeyUpdateDto 
+     * @return ApiResponse<ApiKeyResponseDto?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateApiKeyWithHttpInfo(id: java.util.UUID, apiKeyUpdateDto: ApiKeyUpdateDto) : ApiResponse<ApiKeyResponseDto?> {
+        @Suppress("DEPRECATION")
+        val localVariableConfig = updateApiKeyRequestConfig(id = id, apiKeyUpdateDto = apiKeyUpdateDto)
+
+        return request<ApiKeyUpdateDto, ApiKeyResponseDto>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation updateApiKey
+     *
+     * @param id 
+     * @param apiKeyUpdateDto 
+     * @return RequestConfig
+     */
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateApiKeyRequestConfig(id: java.util.UUID, apiKeyUpdateDto: ApiKeyUpdateDto) : RequestConfig<ApiKeyUpdateDto> {
+        val localVariableBody = apiKeyUpdateDto
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/api-keys/{id}".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * PUT /assets/{id}
+     * Update an asset
+     * Update information of a specific asset.
+     * @param id 
+     * @param updateAssetDto 
+     * @return AssetResponseDto
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateAsset(id: java.util.UUID, updateAssetDto: UpdateAssetDto) : AssetResponseDto {
+        @Suppress("DEPRECATION")
+        val localVarResponse = updateAssetWithHttpInfo(id = id, updateAssetDto = updateAssetDto)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as AssetResponseDto
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * PUT /assets/{id}
+     * Update an asset
+     * Update information of a specific asset.
+     * @param id 
+     * @param updateAssetDto 
+     * @return ApiResponse<AssetResponseDto?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateAssetWithHttpInfo(id: java.util.UUID, updateAssetDto: UpdateAssetDto) : ApiResponse<AssetResponseDto?> {
+        @Suppress("DEPRECATION")
+        val localVariableConfig = updateAssetRequestConfig(id = id, updateAssetDto = updateAssetDto)
+
+        return request<UpdateAssetDto, AssetResponseDto>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation updateAsset
+     *
+     * @param id 
+     * @param updateAssetDto 
+     * @return RequestConfig
+     */
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateAssetRequestConfig(id: java.util.UUID, updateAssetDto: UpdateAssetDto) : RequestConfig<UpdateAssetDto> {
+        val localVariableBody = updateAssetDto
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/assets/{id}".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * PUT /assets
+     * Update assets
+     * Updates multiple assets at the same time.
+     * @param assetBulkUpdateDto 
+     * @return void
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateAssets(assetBulkUpdateDto: AssetBulkUpdateDto) : Unit {
+        @Suppress("DEPRECATION")
+        val localVarResponse = updateAssetsWithHttpInfo(assetBulkUpdateDto = assetBulkUpdateDto)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> Unit
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * PUT /assets
+     * Update assets
+     * Updates multiple assets at the same time.
+     * @param assetBulkUpdateDto 
+     * @return ApiResponse<Unit?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateAssetsWithHttpInfo(assetBulkUpdateDto: AssetBulkUpdateDto) : ApiResponse<Unit?> {
+        @Suppress("DEPRECATION")
+        val localVariableConfig = updateAssetsRequestConfig(assetBulkUpdateDto = assetBulkUpdateDto)
+
+        return request<AssetBulkUpdateDto, Unit>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation updateAssets
+     *
+     * @param assetBulkUpdateDto 
+     * @return RequestConfig
+     */
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateAssetsRequestConfig(assetBulkUpdateDto: AssetBulkUpdateDto) : RequestConfig<AssetBulkUpdateDto> {
+        val localVariableBody = assetBulkUpdateDto
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/assets",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
      * PUT /system-config
      * Update system configuration
      * Update the system configuration with a new system configuration.
@@ -1100,6 +1283,902 @@ public open class DeprecatedApi(basePath: kotlin.String = defaultBasePath, clien
         return RequestConfig(
             method = RequestMethod.PUT,
             path = "/system-config",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * PUT /libraries/{id}
+     * Update a library
+     * Update an existing external library.
+     * @param id 
+     * @param updateLibraryDto 
+     * @return LibraryResponseDto
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateLibrary(id: java.util.UUID, updateLibraryDto: UpdateLibraryDto) : LibraryResponseDto {
+        @Suppress("DEPRECATION")
+        val localVarResponse = updateLibraryWithHttpInfo(id = id, updateLibraryDto = updateLibraryDto)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as LibraryResponseDto
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * PUT /libraries/{id}
+     * Update a library
+     * Update an existing external library.
+     * @param id 
+     * @param updateLibraryDto 
+     * @return ApiResponse<LibraryResponseDto?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateLibraryWithHttpInfo(id: java.util.UUID, updateLibraryDto: UpdateLibraryDto) : ApiResponse<LibraryResponseDto?> {
+        @Suppress("DEPRECATION")
+        val localVariableConfig = updateLibraryRequestConfig(id = id, updateLibraryDto = updateLibraryDto)
+
+        return request<UpdateLibraryDto, LibraryResponseDto>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation updateLibrary
+     *
+     * @param id 
+     * @param updateLibraryDto 
+     * @return RequestConfig
+     */
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateLibraryRequestConfig(id: java.util.UUID, updateLibraryDto: UpdateLibraryDto) : RequestConfig<UpdateLibraryDto> {
+        val localVariableBody = updateLibraryDto
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/libraries/{id}".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * PUT /memories/{id}
+     * Update a memory
+     * Update an existing memory by its ID.
+     * @param id 
+     * @param memoryUpdateDto 
+     * @return MemoryResponseDto
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateMemory(id: java.util.UUID, memoryUpdateDto: MemoryUpdateDto) : MemoryResponseDto {
+        @Suppress("DEPRECATION")
+        val localVarResponse = updateMemoryWithHttpInfo(id = id, memoryUpdateDto = memoryUpdateDto)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as MemoryResponseDto
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * PUT /memories/{id}
+     * Update a memory
+     * Update an existing memory by its ID.
+     * @param id 
+     * @param memoryUpdateDto 
+     * @return ApiResponse<MemoryResponseDto?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateMemoryWithHttpInfo(id: java.util.UUID, memoryUpdateDto: MemoryUpdateDto) : ApiResponse<MemoryResponseDto?> {
+        @Suppress("DEPRECATION")
+        val localVariableConfig = updateMemoryRequestConfig(id = id, memoryUpdateDto = memoryUpdateDto)
+
+        return request<MemoryUpdateDto, MemoryResponseDto>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation updateMemory
+     *
+     * @param id 
+     * @param memoryUpdateDto 
+     * @return RequestConfig
+     */
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateMemoryRequestConfig(id: java.util.UUID, memoryUpdateDto: MemoryUpdateDto) : RequestConfig<MemoryUpdateDto> {
+        val localVariableBody = memoryUpdateDto
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/memories/{id}".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * PUT /users/me/preferences
+     * Update my preferences
+     * Update the preferences of the current user.
+     * @param userPreferencesUpdateDto 
+     * @return UserPreferencesResponseDto
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateMyPreferences(userPreferencesUpdateDto: UserPreferencesUpdateDto) : UserPreferencesResponseDto {
+        @Suppress("DEPRECATION")
+        val localVarResponse = updateMyPreferencesWithHttpInfo(userPreferencesUpdateDto = userPreferencesUpdateDto)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UserPreferencesResponseDto
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * PUT /users/me/preferences
+     * Update my preferences
+     * Update the preferences of the current user.
+     * @param userPreferencesUpdateDto 
+     * @return ApiResponse<UserPreferencesResponseDto?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateMyPreferencesWithHttpInfo(userPreferencesUpdateDto: UserPreferencesUpdateDto) : ApiResponse<UserPreferencesResponseDto?> {
+        @Suppress("DEPRECATION")
+        val localVariableConfig = updateMyPreferencesRequestConfig(userPreferencesUpdateDto = userPreferencesUpdateDto)
+
+        return request<UserPreferencesUpdateDto, UserPreferencesResponseDto>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation updateMyPreferences
+     *
+     * @param userPreferencesUpdateDto 
+     * @return RequestConfig
+     */
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateMyPreferencesRequestConfig(userPreferencesUpdateDto: UserPreferencesUpdateDto) : RequestConfig<UserPreferencesUpdateDto> {
+        val localVariableBody = userPreferencesUpdateDto
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/users/me/preferences",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * PUT /users/me
+     * Update current user
+     * Update the current user making the API request.
+     * @param userUpdateMeDto 
+     * @return UserAdminResponseDto
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateMyUser(userUpdateMeDto: UserUpdateMeDto) : UserAdminResponseDto {
+        @Suppress("DEPRECATION")
+        val localVarResponse = updateMyUserWithHttpInfo(userUpdateMeDto = userUpdateMeDto)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UserAdminResponseDto
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * PUT /users/me
+     * Update current user
+     * Update the current user making the API request.
+     * @param userUpdateMeDto 
+     * @return ApiResponse<UserAdminResponseDto?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateMyUserWithHttpInfo(userUpdateMeDto: UserUpdateMeDto) : ApiResponse<UserAdminResponseDto?> {
+        @Suppress("DEPRECATION")
+        val localVariableConfig = updateMyUserRequestConfig(userUpdateMeDto = userUpdateMeDto)
+
+        return request<UserUpdateMeDto, UserAdminResponseDto>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation updateMyUser
+     *
+     * @param userUpdateMeDto 
+     * @return RequestConfig
+     */
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateMyUserRequestConfig(userUpdateMeDto: UserUpdateMeDto) : RequestConfig<UserUpdateMeDto> {
+        val localVariableBody = userUpdateMeDto
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/users/me",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * PUT /people/{id}
+     * Update person
+     * Update an individual person.
+     * @param id 
+     * @param personUpdateDto 
+     * @return PersonResponseDto
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updatePerson(id: java.util.UUID, personUpdateDto: PersonUpdateDto) : PersonResponseDto {
+        @Suppress("DEPRECATION")
+        val localVarResponse = updatePersonWithHttpInfo(id = id, personUpdateDto = personUpdateDto)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as PersonResponseDto
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * PUT /people/{id}
+     * Update person
+     * Update an individual person.
+     * @param id 
+     * @param personUpdateDto 
+     * @return ApiResponse<PersonResponseDto?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updatePersonWithHttpInfo(id: java.util.UUID, personUpdateDto: PersonUpdateDto) : ApiResponse<PersonResponseDto?> {
+        @Suppress("DEPRECATION")
+        val localVariableConfig = updatePersonRequestConfig(id = id, personUpdateDto = personUpdateDto)
+
+        return request<PersonUpdateDto, PersonResponseDto>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation updatePerson
+     *
+     * @param id 
+     * @param personUpdateDto 
+     * @return RequestConfig
+     */
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updatePersonRequestConfig(id: java.util.UUID, personUpdateDto: PersonUpdateDto) : RequestConfig<PersonUpdateDto> {
+        val localVariableBody = personUpdateDto
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/people/{id}".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * PUT /sessions/{id}
+     * Update a session
+     * Update a specific session identified by id.
+     * @param id 
+     * @param sessionUpdateDto 
+     * @return SessionResponseDto
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateSession(id: java.util.UUID, sessionUpdateDto: SessionUpdateDto) : SessionResponseDto {
+        @Suppress("DEPRECATION")
+        val localVarResponse = updateSessionWithHttpInfo(id = id, sessionUpdateDto = sessionUpdateDto)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as SessionResponseDto
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * PUT /sessions/{id}
+     * Update a session
+     * Update a specific session identified by id.
+     * @param id 
+     * @param sessionUpdateDto 
+     * @return ApiResponse<SessionResponseDto?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateSessionWithHttpInfo(id: java.util.UUID, sessionUpdateDto: SessionUpdateDto) : ApiResponse<SessionResponseDto?> {
+        @Suppress("DEPRECATION")
+        val localVariableConfig = updateSessionRequestConfig(id = id, sessionUpdateDto = sessionUpdateDto)
+
+        return request<SessionUpdateDto, SessionResponseDto>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation updateSession
+     *
+     * @param id 
+     * @param sessionUpdateDto 
+     * @return RequestConfig
+     */
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateSessionRequestConfig(id: java.util.UUID, sessionUpdateDto: SessionUpdateDto) : RequestConfig<SessionUpdateDto> {
+        val localVariableBody = sessionUpdateDto
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/sessions/{id}".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * PUT /stacks/{id}
+     * Update a stack
+     * Update an existing stack by its ID.
+     * @param id 
+     * @param stackUpdateDto 
+     * @return StackResponseDto
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateStack(id: java.util.UUID, stackUpdateDto: StackUpdateDto) : StackResponseDto {
+        @Suppress("DEPRECATION")
+        val localVarResponse = updateStackWithHttpInfo(id = id, stackUpdateDto = stackUpdateDto)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as StackResponseDto
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * PUT /stacks/{id}
+     * Update a stack
+     * Update an existing stack by its ID.
+     * @param id 
+     * @param stackUpdateDto 
+     * @return ApiResponse<StackResponseDto?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateStackWithHttpInfo(id: java.util.UUID, stackUpdateDto: StackUpdateDto) : ApiResponse<StackResponseDto?> {
+        @Suppress("DEPRECATION")
+        val localVariableConfig = updateStackRequestConfig(id = id, stackUpdateDto = stackUpdateDto)
+
+        return request<StackUpdateDto, StackResponseDto>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation updateStack
+     *
+     * @param id 
+     * @param stackUpdateDto 
+     * @return RequestConfig
+     */
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateStackRequestConfig(id: java.util.UUID, stackUpdateDto: StackUpdateDto) : RequestConfig<StackUpdateDto> {
+        val localVariableBody = stackUpdateDto
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/stacks/{id}".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * PUT /tags/{id}
+     * Update a tag
+     * Update an existing tag identified by its ID.
+     * @param id 
+     * @param tagUpdateDto 
+     * @return TagResponseDto
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateTag(id: java.util.UUID, tagUpdateDto: TagUpdateDto) : TagResponseDto {
+        @Suppress("DEPRECATION")
+        val localVarResponse = updateTagWithHttpInfo(id = id, tagUpdateDto = tagUpdateDto)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as TagResponseDto
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * PUT /tags/{id}
+     * Update a tag
+     * Update an existing tag identified by its ID.
+     * @param id 
+     * @param tagUpdateDto 
+     * @return ApiResponse<TagResponseDto?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateTagWithHttpInfo(id: java.util.UUID, tagUpdateDto: TagUpdateDto) : ApiResponse<TagResponseDto?> {
+        @Suppress("DEPRECATION")
+        val localVariableConfig = updateTagRequestConfig(id = id, tagUpdateDto = tagUpdateDto)
+
+        return request<TagUpdateDto, TagResponseDto>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation updateTag
+     *
+     * @param id 
+     * @param tagUpdateDto 
+     * @return RequestConfig
+     */
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateTagRequestConfig(id: java.util.UUID, tagUpdateDto: TagUpdateDto) : RequestConfig<TagUpdateDto> {
+        val localVariableBody = tagUpdateDto
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/tags/{id}".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * PUT /admin/users/{id}
+     * Update a user
+     * Update an existing user.
+     * @param id 
+     * @param userAdminUpdateDto 
+     * @return UserAdminResponseDto
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateUserAdmin(id: java.util.UUID, userAdminUpdateDto: UserAdminUpdateDto) : UserAdminResponseDto {
+        @Suppress("DEPRECATION")
+        val localVarResponse = updateUserAdminWithHttpInfo(id = id, userAdminUpdateDto = userAdminUpdateDto)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UserAdminResponseDto
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * PUT /admin/users/{id}
+     * Update a user
+     * Update an existing user.
+     * @param id 
+     * @param userAdminUpdateDto 
+     * @return ApiResponse<UserAdminResponseDto?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateUserAdminWithHttpInfo(id: java.util.UUID, userAdminUpdateDto: UserAdminUpdateDto) : ApiResponse<UserAdminResponseDto?> {
+        @Suppress("DEPRECATION")
+        val localVariableConfig = updateUserAdminRequestConfig(id = id, userAdminUpdateDto = userAdminUpdateDto)
+
+        return request<UserAdminUpdateDto, UserAdminResponseDto>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation updateUserAdmin
+     *
+     * @param id 
+     * @param userAdminUpdateDto 
+     * @return RequestConfig
+     */
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateUserAdminRequestConfig(id: java.util.UUID, userAdminUpdateDto: UserAdminUpdateDto) : RequestConfig<UserAdminUpdateDto> {
+        val localVariableBody = userAdminUpdateDto
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/admin/users/{id}".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * PUT /admin/users/{id}/preferences
+     * Update user preferences
+     * Update the preferences of a specific user.
+     * @param id 
+     * @param userPreferencesUpdateDto 
+     * @return UserPreferencesResponseDto
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateUserPreferencesAdmin(id: java.util.UUID, userPreferencesUpdateDto: UserPreferencesUpdateDto) : UserPreferencesResponseDto {
+        @Suppress("DEPRECATION")
+        val localVarResponse = updateUserPreferencesAdminWithHttpInfo(id = id, userPreferencesUpdateDto = userPreferencesUpdateDto)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UserPreferencesResponseDto
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * PUT /admin/users/{id}/preferences
+     * Update user preferences
+     * Update the preferences of a specific user.
+     * @param id 
+     * @param userPreferencesUpdateDto 
+     * @return ApiResponse<UserPreferencesResponseDto?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateUserPreferencesAdminWithHttpInfo(id: java.util.UUID, userPreferencesUpdateDto: UserPreferencesUpdateDto) : ApiResponse<UserPreferencesResponseDto?> {
+        @Suppress("DEPRECATION")
+        val localVariableConfig = updateUserPreferencesAdminRequestConfig(id = id, userPreferencesUpdateDto = userPreferencesUpdateDto)
+
+        return request<UserPreferencesUpdateDto, UserPreferencesResponseDto>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation updateUserPreferencesAdmin
+     *
+     * @param id 
+     * @param userPreferencesUpdateDto 
+     * @return RequestConfig
+     */
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateUserPreferencesAdminRequestConfig(id: java.util.UUID, userPreferencesUpdateDto: UserPreferencesUpdateDto) : RequestConfig<UserPreferencesUpdateDto> {
+        val localVariableBody = userPreferencesUpdateDto
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/admin/users/{id}/preferences".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * PUT /workflows/{id}
+     * Update a workflow
+     * Update the information of a specific workflow by its ID. This endpoint can be used to update the workflow name, description, trigger type, filters and actions order, etc.
+     * @param id 
+     * @param workflowUpdateDto 
+     * @return WorkflowResponseDto
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateWorkflow(id: java.util.UUID, workflowUpdateDto: WorkflowUpdateDto) : WorkflowResponseDto {
+        @Suppress("DEPRECATION")
+        val localVarResponse = updateWorkflowWithHttpInfo(id = id, workflowUpdateDto = workflowUpdateDto)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as WorkflowResponseDto
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * PUT /workflows/{id}
+     * Update a workflow
+     * Update the information of a specific workflow by its ID. This endpoint can be used to update the workflow name, description, trigger type, filters and actions order, etc.
+     * @param id 
+     * @param workflowUpdateDto 
+     * @return ApiResponse<WorkflowResponseDto?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateWorkflowWithHttpInfo(id: java.util.UUID, workflowUpdateDto: WorkflowUpdateDto) : ApiResponse<WorkflowResponseDto?> {
+        @Suppress("DEPRECATION")
+        val localVariableConfig = updateWorkflowRequestConfig(id = id, workflowUpdateDto = workflowUpdateDto)
+
+        return request<WorkflowUpdateDto, WorkflowResponseDto>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation updateWorkflow
+     *
+     * @param id 
+     * @param workflowUpdateDto 
+     * @return RequestConfig
+     */
+    @Deprecated(message = "This operation is deprecated.")
+    public fun updateWorkflowRequestConfig(id: java.util.UUID, workflowUpdateDto: WorkflowUpdateDto) : RequestConfig<WorkflowUpdateDto> {
+        val localVariableBody = workflowUpdateDto
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/workflows/{id}".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

@@ -66,7 +66,7 @@ public data class PersonResponseDto (
 
     /* Person name */
     @SerialName(value = "name")
-    val name: kotlin.String?,
+    val name: kotlin.String,
 
     @SerialName(value = "otherPeople")
     val otherPeople: kotlin.collections.List<PersonOtherResponseDto>,
@@ -81,7 +81,7 @@ public data class PersonResponseDto (
 
     /* Thumbnail path */
     @SerialName(value = "thumbnailPath")
-    val thumbnailPath: kotlin.String?,
+    val thumbnailPath: kotlin.String,
 
     /* Person color (hex) */
     @SerialName(value = "color")

@@ -42,7 +42,6 @@ import kotlinx.serialization.encoding.Encoder
  * @param country Filter by country name
  * @param createdAfter Filter by creation date (after)
  * @param createdBefore Filter by creation date (before)
- * @param cursor Cursor for the next page of results
  * @param filter
  * @param isEncoded Filter by encoded status
  * @param isFavorite Filter by favorite status
@@ -102,10 +101,6 @@ public data class SmartSearchDto (
     @Contextual @SerialName(value = "createdBefore")
     @Deprecated(message = "This property is deprecated.")
     val createdBefore: java.time.OffsetDateTime? = null,
-
-    /* Cursor for the next page of results */
-    @SerialName(value = "cursor")
-    val cursor: kotlin.String? = null,
 
     @SerialName(value = "filter")
     val filter: SearchFilter? = null,
@@ -222,7 +217,6 @@ public data class SmartSearchDto (
     val trashedBefore: java.time.OffsetDateTime? = null,
 
     @Contextual @SerialName(value = "type")
-    @Deprecated(message = "This property is deprecated.")
     val type: AssetTypeEnum? = null,
 
     /* Filter by update date (after) */
@@ -236,7 +230,6 @@ public data class SmartSearchDto (
     val updatedBefore: java.time.OffsetDateTime? = null,
 
     @Contextual @SerialName(value = "visibility")
-    @Deprecated(message = "This property is deprecated.")
     val visibility: AssetVisibility? = null,
 
     /* Include deleted assets */

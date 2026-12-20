@@ -34,7 +34,6 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 /**
- * @param featureLevel Highest feature level supported by the server, which increments independently of the release version
  * @param major Major version number
  * @param minor Minor version number
  * @param patch Patch version number
@@ -43,10 +42,6 @@ import kotlinx.serialization.encoding.Encoder
 @Serializable
 
 public data class ServerVersionResponseDto (
-
-    /* Highest feature level supported by the server, which increments independently of the release version */
-    @SerialName(value = "featureLevel")
-    val featureLevel: kotlin.Long,
 
     /* Major version number */
     @SerialName(value = "major")

@@ -23,6 +23,7 @@
 
 package io.github.happyx94.immich.models
 
+import io.github.happyx94.immich.models.SearchFacetCountResponseDto
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
@@ -34,15 +35,19 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 /**
- * @param enabled Enabled
+ * @param counts
+ * @param fieldName Facet field name
  */
 @Serializable
 
-public data class PublicConfigPasskeyDto (
+public data class SearchFacetResponseDto (
 
-    /* Enabled */
-    @SerialName(value = "enabled")
-    val enabled: kotlin.Boolean
+    @SerialName(value = "counts")
+    val counts: kotlin.collections.List<SearchFacetCountResponseDto>,
+
+    /* Facet field name */
+    @SerialName(value = "fieldName")
+    val fieldName: kotlin.String
 
 ) {
 

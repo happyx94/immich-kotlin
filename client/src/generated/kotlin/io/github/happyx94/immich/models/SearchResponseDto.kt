@@ -23,6 +23,7 @@
 
 package io.github.happyx94.immich.models
 
+import io.github.happyx94.immich.models.SearchAlbumResponseDto
 import io.github.happyx94.immich.models.SearchAssetResponseDto
 
 import kotlinx.serialization.Serializable
@@ -35,11 +36,15 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 /**
+ * @param albums
  * @param assets
  */
 @Serializable
 
 public data class SearchResponseDto (
+
+    @SerialName(value = "albums")
+    val albums: SearchAlbumResponseDto,
 
     @SerialName(value = "assets")
     val assets: SearchAssetResponseDto

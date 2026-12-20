@@ -1124,7 +1124,7 @@ public open class PeopleApi(basePath: kotlin.String = defaultBasePath, client: C
     }
 
     /**
-     * PATCH /people/{id}
+     * PUT /people/{id}
      * Update person
      * Update an individual person.
      * @param id 
@@ -1138,7 +1138,9 @@ public open class PeopleApi(basePath: kotlin.String = defaultBasePath, client: C
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
     public fun updatePerson(id: java.util.UUID, personUpdateDto: PersonUpdateDto) : PersonResponseDto {
+        @Suppress("DEPRECATION")
         val localVarResponse = updatePersonWithHttpInfo(id = id, personUpdateDto = personUpdateDto)
 
         return when (localVarResponse.responseType) {
@@ -1157,7 +1159,7 @@ public open class PeopleApi(basePath: kotlin.String = defaultBasePath, client: C
     }
 
     /**
-     * PATCH /people/{id}
+     * PUT /people/{id}
      * Update person
      * Update an individual person.
      * @param id 
@@ -1168,7 +1170,9 @@ public open class PeopleApi(basePath: kotlin.String = defaultBasePath, client: C
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
     public fun updatePersonWithHttpInfo(id: java.util.UUID, personUpdateDto: PersonUpdateDto) : ApiResponse<PersonResponseDto?> {
+        @Suppress("DEPRECATION")
         val localVariableConfig = updatePersonRequestConfig(id = id, personUpdateDto = personUpdateDto)
 
         return request<PersonUpdateDto, PersonResponseDto>(
@@ -1183,6 +1187,7 @@ public open class PeopleApi(basePath: kotlin.String = defaultBasePath, client: C
      * @param personUpdateDto 
      * @return RequestConfig
      */
+    @Deprecated(message = "This operation is deprecated.")
     public fun updatePersonRequestConfig(id: java.util.UUID, personUpdateDto: PersonUpdateDto) : RequestConfig<PersonUpdateDto> {
         val localVariableBody = personUpdateDto
         val localVariableQuery: MultiValueMap = mutableMapOf()
@@ -1191,7 +1196,7 @@ public open class PeopleApi(basePath: kotlin.String = defaultBasePath, client: C
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
-            method = RequestMethod.PATCH,
+            method = RequestMethod.PUT,
             path = "/people/{id}".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,

@@ -92,11 +92,11 @@ public data class UserAdminResponseDto (
 
     /* User name */
     @SerialName(value = "name")
-    val name: kotlin.String?,
+    val name: kotlin.String,
 
     /* OAuth ID */
     @SerialName(value = "oauthId")
-    val oauthId: kotlin.String?,
+    val oauthId: kotlin.String,
 
     /* Profile change date */
     @Contextual @SerialName(value = "profileChangedAt")
@@ -104,7 +104,7 @@ public data class UserAdminResponseDto (
 
     /* Profile image path */
     @SerialName(value = "profileImagePath")
-    val profileImagePath: kotlin.String?,
+    val profileImagePath: kotlin.String,
 
     /* Storage quota in bytes */
     @SerialName(value = "quotaSizeInBytes")

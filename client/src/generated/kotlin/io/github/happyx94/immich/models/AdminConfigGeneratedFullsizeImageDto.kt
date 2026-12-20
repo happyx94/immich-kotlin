@@ -23,7 +23,6 @@
 
 package io.github.happyx94.immich.models
 
-import io.github.happyx94.immich.models.ImageEffort
 import io.github.happyx94.immich.models.ImageFormat
 
 import kotlinx.serialization.Serializable
@@ -36,7 +35,6 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 /**
- * @param effort
  * @param enabled Enabled
  * @param format
  * @param quality Quality
@@ -45,9 +43,6 @@ import kotlinx.serialization.encoding.Encoder
 @Serializable
 
 public data class AdminConfigGeneratedFullsizeImageDto (
-
-    @Contextual @SerialName(value = "effort")
-    val effort: ImageEffort,
 
     /* Enabled */
     @SerialName(value = "enabled")

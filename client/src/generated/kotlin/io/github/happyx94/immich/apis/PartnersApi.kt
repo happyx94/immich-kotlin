@@ -133,6 +133,84 @@ public open class PartnersApi(basePath: kotlin.String = defaultBasePath, client:
     }
 
     /**
+     * POST /partners/{id}
+     * Create a partner
+     * Create a new partner to share assets with.
+     * @param id 
+     * @return PartnerResponseDto
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun createPartnerDeprecated(id: java.util.UUID) : PartnerResponseDto {
+        @Suppress("DEPRECATION")
+        val localVarResponse = createPartnerDeprecatedWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as PartnerResponseDto
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /partners/{id}
+     * Create a partner
+     * Create a new partner to share assets with.
+     * @param id 
+     * @return ApiResponse<PartnerResponseDto?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    public fun createPartnerDeprecatedWithHttpInfo(id: java.util.UUID) : ApiResponse<PartnerResponseDto?> {
+        @Suppress("DEPRECATION")
+        val localVariableConfig = createPartnerDeprecatedRequestConfig(id = id)
+
+        return request<Unit, PartnerResponseDto>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation createPartnerDeprecated
+     *
+     * @param id 
+     * @return RequestConfig
+     */
+    @Deprecated(message = "This operation is deprecated.")
+    public fun createPartnerDeprecatedRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/partners/{id}".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
      * GET /partners
      * Retrieve partners
      * Retrieve a list of partners with whom assets are shared.

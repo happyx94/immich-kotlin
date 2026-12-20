@@ -35,7 +35,7 @@ import kotlinx.serialization.encoding.Encoder
 
 /**
  * @param password User password (required if PIN code is not provided)
- * @param pinCode New PIN code (6 digits)
+ * @param pinCode New PIN code (4-6 digits)
  */
 @Serializable
 
@@ -45,7 +45,7 @@ public data class SessionUnlockDto (
     @SerialName(value = "password")
     val password: kotlin.String? = null,
 
-    /* New PIN code (6 digits) */
+    /* New PIN code (4-6 digits) */
     @SerialName(value = "pinCode")
     val pinCode: kotlin.String? = null
 

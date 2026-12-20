@@ -36,7 +36,7 @@ import kotlinx.serialization.encoding.Encoder
 
 /**
  * @param userId User ID
- * @param role Album user role
+ * @param role
  */
 @Serializable
 
@@ -46,7 +46,6 @@ public data class AlbumUserAddDto (
     @Contextual @SerialName(value = "userId")
     val userId: java.util.UUID,
 
-    /* Album user role */
     @Contextual @SerialName(value = "role")
     val role: AlbumUserRole? = null
 

@@ -36,16 +36,16 @@ import kotlinx.serialization.encoding.Encoder
 /**
  * Sync request type
  *
- * Values: AlbumsV2,AlbumsV3,AlbumUsersV1,AlbumToAssetsV1,AlbumAssetsV2,AlbumAssetExifsV1,AssetsV2,AssetExifsV1,AssetEditsV1,AssetMetadataV1,AssetOcrV1,AuthUsersV1,AuthUsersV2,MemoriesV1,MemoriesV2,MemoryToAssetsV1,MemoryToAssetsV2,PartnersV1,PartnerAssetsV2,PartnerAssetExifsV1,PartnerStacksV1,StacksV1,UsersV1,PeopleV1,AssetFacesV2,AssetFacesV3,UserMetadataV1,PendingResetV1,unknown_default_open_api
+ * Values: AlbumsV1,AlbumsV2,AlbumUsersV1,AlbumToAssetsV1,AlbumAssetsV1,AlbumAssetsV2,AlbumAssetExifsV1,AssetsV1,AssetsV2,AssetExifsV1,AssetEditsV1,AssetMetadataV1,AssetOcrV1,AuthUsersV1,AuthUsersV2,MemoriesV1,MemoriesV2,MemoryToAssetsV1,MemoryToAssetsV2,PartnersV1,PartnerAssetsV1,PartnerAssetsV2,PartnerAssetExifsV1,PartnerStacksV1,StacksV1,UsersV1,PeopleV1,AssetFacesV1,AssetFacesV2,AssetFacesV3,UserMetadataV1,unknown_default_open_api
  */
 @Serializable(with = SyncRequestTypeSerializer::class)
 public enum class SyncRequestType(public val value: kotlin.String) {
 
+    @SerialName(value = "AlbumsV1")
+    AlbumsV1("AlbumsV1"),
+
     @SerialName(value = "AlbumsV2")
     AlbumsV2("AlbumsV2"),
-
-    @SerialName(value = "AlbumsV3")
-    AlbumsV3("AlbumsV3"),
 
     @SerialName(value = "AlbumUsersV1")
     AlbumUsersV1("AlbumUsersV1"),
@@ -53,11 +53,17 @@ public enum class SyncRequestType(public val value: kotlin.String) {
     @SerialName(value = "AlbumToAssetsV1")
     AlbumToAssetsV1("AlbumToAssetsV1"),
 
+    @SerialName(value = "AlbumAssetsV1")
+    AlbumAssetsV1("AlbumAssetsV1"),
+
     @SerialName(value = "AlbumAssetsV2")
     AlbumAssetsV2("AlbumAssetsV2"),
 
     @SerialName(value = "AlbumAssetExifsV1")
     AlbumAssetExifsV1("AlbumAssetExifsV1"),
+
+    @SerialName(value = "AssetsV1")
+    AssetsV1("AssetsV1"),
 
     @SerialName(value = "AssetsV2")
     AssetsV2("AssetsV2"),
@@ -95,6 +101,9 @@ public enum class SyncRequestType(public val value: kotlin.String) {
     @SerialName(value = "PartnersV1")
     PartnersV1("PartnersV1"),
 
+    @SerialName(value = "PartnerAssetsV1")
+    PartnerAssetsV1("PartnerAssetsV1"),
+
     @SerialName(value = "PartnerAssetsV2")
     PartnerAssetsV2("PartnerAssetsV2"),
 
@@ -113,6 +122,9 @@ public enum class SyncRequestType(public val value: kotlin.String) {
     @SerialName(value = "PeopleV1")
     PeopleV1("PeopleV1"),
 
+    @SerialName(value = "AssetFacesV1")
+    AssetFacesV1("AssetFacesV1"),
+
     @SerialName(value = "AssetFacesV2")
     AssetFacesV2("AssetFacesV2"),
 
@@ -121,9 +133,6 @@ public enum class SyncRequestType(public val value: kotlin.String) {
 
     @SerialName(value = "UserMetadataV1")
     UserMetadataV1("UserMetadataV1"),
-
-    @SerialName(value = "PendingResetV1")
-    PendingResetV1("PendingResetV1"),
 
     @SerialName(value = "unknown_default_open_api")
     unknown_default_open_api("unknown_default_open_api");

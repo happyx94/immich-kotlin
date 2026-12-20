@@ -34,13 +34,13 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 /**
- * @param count Number of assets tagged/untagged
+ * @param count Number of assets tagged
  */
 @Serializable
 
 public data class TagBulkAssetsResponseDto (
 
-    /* Number of assets tagged/untagged */
+    /* Number of assets tagged */
     @SerialName(value = "count")
     val count: kotlin.Long
 

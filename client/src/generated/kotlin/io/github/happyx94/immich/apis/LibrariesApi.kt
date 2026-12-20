@@ -493,7 +493,7 @@ public open class LibrariesApi(basePath: kotlin.String = defaultBasePath, client
     }
 
     /**
-     * PATCH /libraries/{id}
+     * PUT /libraries/{id}
      * Update a library
      * Update an existing external library.
      * @param id 
@@ -507,7 +507,9 @@ public open class LibrariesApi(basePath: kotlin.String = defaultBasePath, client
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateLibrary(id: java.util.UUID, updateLibraryDto: UpdateLibraryDto) : LibraryResponseDto {
+        @Suppress("DEPRECATION")
         val localVarResponse = updateLibraryWithHttpInfo(id = id, updateLibraryDto = updateLibraryDto)
 
         return when (localVarResponse.responseType) {
@@ -526,7 +528,7 @@ public open class LibrariesApi(basePath: kotlin.String = defaultBasePath, client
     }
 
     /**
-     * PATCH /libraries/{id}
+     * PUT /libraries/{id}
      * Update a library
      * Update an existing external library.
      * @param id 
@@ -537,7 +539,9 @@ public open class LibrariesApi(basePath: kotlin.String = defaultBasePath, client
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateLibraryWithHttpInfo(id: java.util.UUID, updateLibraryDto: UpdateLibraryDto) : ApiResponse<LibraryResponseDto?> {
+        @Suppress("DEPRECATION")
         val localVariableConfig = updateLibraryRequestConfig(id = id, updateLibraryDto = updateLibraryDto)
 
         return request<UpdateLibraryDto, LibraryResponseDto>(
@@ -552,6 +556,7 @@ public open class LibrariesApi(basePath: kotlin.String = defaultBasePath, client
      * @param updateLibraryDto 
      * @return RequestConfig
      */
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateLibraryRequestConfig(id: java.util.UUID, updateLibraryDto: UpdateLibraryDto) : RequestConfig<UpdateLibraryDto> {
         val localVariableBody = updateLibraryDto
         val localVariableQuery: MultiValueMap = mutableMapOf()
@@ -560,7 +565,7 @@ public open class LibrariesApi(basePath: kotlin.String = defaultBasePath, client
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
-            method = RequestMethod.PATCH,
+            method = RequestMethod.PUT,
             path = "/libraries/{id}".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,

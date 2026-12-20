@@ -779,7 +779,7 @@ public open class UsersAdminApi(basePath: kotlin.String = defaultBasePath, clien
     }
 
     /**
-     * PATCH /admin/users/{id}
+     * PUT /admin/users/{id}
      * Update a user
      * Update an existing user.
      * @param id 
@@ -793,7 +793,9 @@ public open class UsersAdminApi(basePath: kotlin.String = defaultBasePath, clien
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateUserAdmin(id: java.util.UUID, userAdminUpdateDto: UserAdminUpdateDto) : UserAdminResponseDto {
+        @Suppress("DEPRECATION")
         val localVarResponse = updateUserAdminWithHttpInfo(id = id, userAdminUpdateDto = userAdminUpdateDto)
 
         return when (localVarResponse.responseType) {
@@ -812,7 +814,7 @@ public open class UsersAdminApi(basePath: kotlin.String = defaultBasePath, clien
     }
 
     /**
-     * PATCH /admin/users/{id}
+     * PUT /admin/users/{id}
      * Update a user
      * Update an existing user.
      * @param id 
@@ -823,7 +825,9 @@ public open class UsersAdminApi(basePath: kotlin.String = defaultBasePath, clien
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateUserAdminWithHttpInfo(id: java.util.UUID, userAdminUpdateDto: UserAdminUpdateDto) : ApiResponse<UserAdminResponseDto?> {
+        @Suppress("DEPRECATION")
         val localVariableConfig = updateUserAdminRequestConfig(id = id, userAdminUpdateDto = userAdminUpdateDto)
 
         return request<UserAdminUpdateDto, UserAdminResponseDto>(
@@ -838,6 +842,7 @@ public open class UsersAdminApi(basePath: kotlin.String = defaultBasePath, clien
      * @param userAdminUpdateDto 
      * @return RequestConfig
      */
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateUserAdminRequestConfig(id: java.util.UUID, userAdminUpdateDto: UserAdminUpdateDto) : RequestConfig<UserAdminUpdateDto> {
         val localVariableBody = userAdminUpdateDto
         val localVariableQuery: MultiValueMap = mutableMapOf()
@@ -846,7 +851,7 @@ public open class UsersAdminApi(basePath: kotlin.String = defaultBasePath, clien
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
-            method = RequestMethod.PATCH,
+            method = RequestMethod.PUT,
             path = "/admin/users/{id}".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
@@ -856,7 +861,7 @@ public open class UsersAdminApi(basePath: kotlin.String = defaultBasePath, clien
     }
 
     /**
-     * PATCH /admin/users/{id}/preferences
+     * PUT /admin/users/{id}/preferences
      * Update user preferences
      * Update the preferences of a specific user.
      * @param id 
@@ -870,7 +875,9 @@ public open class UsersAdminApi(basePath: kotlin.String = defaultBasePath, clien
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateUserPreferencesAdmin(id: java.util.UUID, userPreferencesUpdateDto: UserPreferencesUpdateDto) : UserPreferencesResponseDto {
+        @Suppress("DEPRECATION")
         val localVarResponse = updateUserPreferencesAdminWithHttpInfo(id = id, userPreferencesUpdateDto = userPreferencesUpdateDto)
 
         return when (localVarResponse.responseType) {
@@ -889,7 +896,7 @@ public open class UsersAdminApi(basePath: kotlin.String = defaultBasePath, clien
     }
 
     /**
-     * PATCH /admin/users/{id}/preferences
+     * PUT /admin/users/{id}/preferences
      * Update user preferences
      * Update the preferences of a specific user.
      * @param id 
@@ -900,7 +907,9 @@ public open class UsersAdminApi(basePath: kotlin.String = defaultBasePath, clien
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateUserPreferencesAdminWithHttpInfo(id: java.util.UUID, userPreferencesUpdateDto: UserPreferencesUpdateDto) : ApiResponse<UserPreferencesResponseDto?> {
+        @Suppress("DEPRECATION")
         val localVariableConfig = updateUserPreferencesAdminRequestConfig(id = id, userPreferencesUpdateDto = userPreferencesUpdateDto)
 
         return request<UserPreferencesUpdateDto, UserPreferencesResponseDto>(
@@ -915,6 +924,7 @@ public open class UsersAdminApi(basePath: kotlin.String = defaultBasePath, clien
      * @param userPreferencesUpdateDto 
      * @return RequestConfig
      */
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateUserPreferencesAdminRequestConfig(id: java.util.UUID, userPreferencesUpdateDto: UserPreferencesUpdateDto) : RequestConfig<UserPreferencesUpdateDto> {
         val localVariableBody = userPreferencesUpdateDto
         val localVariableQuery: MultiValueMap = mutableMapOf()
@@ -923,7 +933,7 @@ public open class UsersAdminApi(basePath: kotlin.String = defaultBasePath, clien
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
-            method = RequestMethod.PATCH,
+            method = RequestMethod.PUT,
             path = "/admin/users/{id}/preferences".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,

@@ -37,7 +37,6 @@ import io.github.happyx94.immich.models.AdminConfigNewVersionCheckDto
 import io.github.happyx94.immich.models.AdminConfigNightlyTasksDto
 import io.github.happyx94.immich.models.AdminConfigNotificationsDto
 import io.github.happyx94.immich.models.AdminConfigOAuthDto
-import io.github.happyx94.immich.models.AdminConfigPasskeyDto
 import io.github.happyx94.immich.models.AdminConfigPasswordLoginDto
 import io.github.happyx94.immich.models.AdminConfigReverseGeocodingDto
 import io.github.happyx94.immich.models.AdminConfigServerDto
@@ -45,7 +44,6 @@ import io.github.happyx94.immich.models.AdminConfigStorageTemplateDto
 import io.github.happyx94.immich.models.AdminConfigTemplatesDto
 import io.github.happyx94.immich.models.AdminConfigThemeDto
 import io.github.happyx94.immich.models.AdminConfigTrashDto
-import io.github.happyx94.immich.models.AdminConfigUploadDto
 import io.github.happyx94.immich.models.AdminConfigUserDto
 
 import kotlinx.serialization.Serializable
@@ -74,7 +72,6 @@ import kotlinx.serialization.encoding.Encoder
  * @param nightlyTasks
  * @param notifications
  * @param oauth
- * @param passkey
  * @param passwordLogin
  * @param reverseGeocoding
  * @param server
@@ -82,7 +79,6 @@ import kotlinx.serialization.encoding.Encoder
  * @param templates
  * @param theme
  * @param trash
- * @param upload
  * @param user
  */
 @Serializable
@@ -131,9 +127,6 @@ public data class AdminConfigDto (
     @SerialName(value = "oauth")
     val oauth: AdminConfigOAuthDto,
 
-    @SerialName(value = "passkey")
-    val passkey: AdminConfigPasskeyDto,
-
     @SerialName(value = "passwordLogin")
     val passwordLogin: AdminConfigPasswordLoginDto,
 
@@ -154,9 +147,6 @@ public data class AdminConfigDto (
 
     @SerialName(value = "trash")
     val trash: AdminConfigTrashDto,
-
-    @SerialName(value = "upload")
-    val upload: AdminConfigUploadDto,
 
     @SerialName(value = "user")
     val user: AdminConfigUserDto

@@ -2,4 +2,4 @@
 package io.github.happyx94.immich
 
 /** Immich API version this client was generated from. */
-public const val IMMICH_API_VERSION: String = "4.0.0"
+public const val IMMICH_API_VERSION: String = "3.3.5"

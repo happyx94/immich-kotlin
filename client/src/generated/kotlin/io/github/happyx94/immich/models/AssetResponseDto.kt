@@ -70,6 +70,7 @@ import kotlinx.serialization.encoding.Encoder
  * @param originalMimeType Original MIME type
  * @param owner
  * @param people
+ * @param resized Is resized
  * @param stack
  * @param tags
  */
@@ -187,6 +188,10 @@ public data class AssetResponseDto (
 
     @SerialName(value = "people")
     val people: kotlin.collections.List<PersonResponseDto>? = null,
+
+    /* Is resized */
+    @SerialName(value = "resized")
+    val resized: kotlin.Boolean? = null,
 
     @SerialName(value = "stack")
     val stack: AssetStackResponseDto? = null,

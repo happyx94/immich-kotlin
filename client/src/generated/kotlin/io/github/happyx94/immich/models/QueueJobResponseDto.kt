@@ -46,7 +46,7 @@ public data class QueueJobResponseDto (
 
     /* Job data payload */
     @Contextual @SerialName(value = "data")
-    val `data`: kotlin.collections.Map<kotlin.String, kotlinx.serialization.json.JsonElement?>,
+    val `data`: kotlin.collections.Map<kotlin.String, kotlinx.serialization.json.JsonElement>,
 
     @Contextual @SerialName(value = "name")
     val name: JobName,

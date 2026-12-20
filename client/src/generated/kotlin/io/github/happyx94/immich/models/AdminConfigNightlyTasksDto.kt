@@ -38,7 +38,6 @@ import kotlinx.serialization.encoding.Encoder
  * @param databaseCleanup Database cleanup
  * @param generateMemories Generate memories
  * @param missingThumbnails Missing thumbnails
- * @param removeStaleUploads Remove stale uploads
  * @param startTime Start time (HH:MM)
  * @param syncQuotaUsage Sync quota usage
  */
@@ -61,10 +60,6 @@ public data class AdminConfigNightlyTasksDto (
     /* Missing thumbnails */
     @SerialName(value = "missingThumbnails")
     val missingThumbnails: kotlin.Boolean,
-
-    /* Remove stale uploads */
-    @SerialName(value = "removeStaleUploads")
-    val removeStaleUploads: kotlin.Boolean,
 
     /* Start time (HH:MM) */
     @SerialName(value = "startTime")

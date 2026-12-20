@@ -36,7 +36,7 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 /**
- * @param trigger Workflow trigger type
+ * @param trigger
  * @param description Workflow description
  * @param enabled Workflow enabled
  * @param logging Workflow logs run results
@@ -47,7 +47,6 @@ import kotlinx.serialization.encoding.Encoder
 
 public data class WorkflowCreateDto (
 
-    /* Workflow trigger type */
     @Contextual @SerialName(value = "trigger")
     val trigger: WorkflowTrigger,
 

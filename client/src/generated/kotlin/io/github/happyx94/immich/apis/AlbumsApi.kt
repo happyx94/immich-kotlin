@@ -866,7 +866,7 @@ public open class AlbumsApi(basePath: kotlin.String = defaultBasePath, client: C
      * Remove user from album
      * Remove a user from an album. Use an ID of \&quot;me\&quot; to leave a shared album.
      * @param id Album ID
-     * @param userId Album user ID
+     * @param userId Album user ID, or \&quot;me\&quot; to reference the current user.
      * @return void
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -875,7 +875,7 @@ public open class AlbumsApi(basePath: kotlin.String = defaultBasePath, client: C
      * @throws ServerException If the API returns a server error response
      */
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    public fun removeUserFromAlbum(id: java.util.UUID, userId: java.util.UUID) : Unit {
+    public fun removeUserFromAlbum(id: java.util.UUID, userId: kotlin.String) : Unit {
         val localVarResponse = removeUserFromAlbumWithHttpInfo(id = id, userId = userId)
 
         return when (localVarResponse.responseType) {
@@ -898,13 +898,13 @@ public open class AlbumsApi(basePath: kotlin.String = defaultBasePath, client: C
      * Remove user from album
      * Remove a user from an album. Use an ID of \&quot;me\&quot; to leave a shared album.
      * @param id Album ID
-     * @param userId Album user ID
+     * @param userId Album user ID, or \&quot;me\&quot; to reference the current user.
      * @return ApiResponse<Unit?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Throws(IllegalStateException::class, IOException::class)
-    public fun removeUserFromAlbumWithHttpInfo(id: java.util.UUID, userId: java.util.UUID) : ApiResponse<Unit?> {
+    public fun removeUserFromAlbumWithHttpInfo(id: java.util.UUID, userId: kotlin.String) : ApiResponse<Unit?> {
         val localVariableConfig = removeUserFromAlbumRequestConfig(id = id, userId = userId)
 
         return request<Unit, Unit>(
@@ -916,10 +916,10 @@ public open class AlbumsApi(basePath: kotlin.String = defaultBasePath, client: C
      * To obtain the request config of the operation removeUserFromAlbum
      *
      * @param id Album ID
-     * @param userId Album user ID
+     * @param userId Album user ID, or \&quot;me\&quot; to reference the current user.
      * @return RequestConfig
      */
-    public fun removeUserFromAlbumRequestConfig(id: java.util.UUID, userId: java.util.UUID) : RequestConfig<Unit> {
+    public fun removeUserFromAlbumRequestConfig(id: java.util.UUID, userId: kotlin.String) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -1017,7 +1017,7 @@ public open class AlbumsApi(basePath: kotlin.String = defaultBasePath, client: C
      * Update user role
      * Change the role for a specific user in a specific album.
      * @param id Album ID
-     * @param userId Album user ID
+     * @param userId Album user ID, or \&quot;me\&quot; to reference the current user.
      * @param updateAlbumUserDto 
      * @return void
      * @throws IllegalStateException If the request is not correctly configured
@@ -1027,7 +1027,7 @@ public open class AlbumsApi(basePath: kotlin.String = defaultBasePath, client: C
      * @throws ServerException If the API returns a server error response
      */
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    public fun updateAlbumUser(id: java.util.UUID, userId: java.util.UUID, updateAlbumUserDto: UpdateAlbumUserDto) : Unit {
+    public fun updateAlbumUser(id: java.util.UUID, userId: kotlin.String, updateAlbumUserDto: UpdateAlbumUserDto) : Unit {
         val localVarResponse = updateAlbumUserWithHttpInfo(id = id, userId = userId, updateAlbumUserDto = updateAlbumUserDto)
 
         return when (localVarResponse.responseType) {
@@ -1050,14 +1050,14 @@ public open class AlbumsApi(basePath: kotlin.String = defaultBasePath, client: C
      * Update user role
      * Change the role for a specific user in a specific album.
      * @param id Album ID
-     * @param userId Album user ID
+     * @param userId Album user ID, or \&quot;me\&quot; to reference the current user.
      * @param updateAlbumUserDto 
      * @return ApiResponse<Unit?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Throws(IllegalStateException::class, IOException::class)
-    public fun updateAlbumUserWithHttpInfo(id: java.util.UUID, userId: java.util.UUID, updateAlbumUserDto: UpdateAlbumUserDto) : ApiResponse<Unit?> {
+    public fun updateAlbumUserWithHttpInfo(id: java.util.UUID, userId: kotlin.String, updateAlbumUserDto: UpdateAlbumUserDto) : ApiResponse<Unit?> {
         val localVariableConfig = updateAlbumUserRequestConfig(id = id, userId = userId, updateAlbumUserDto = updateAlbumUserDto)
 
         return request<UpdateAlbumUserDto, Unit>(
@@ -1069,11 +1069,11 @@ public open class AlbumsApi(basePath: kotlin.String = defaultBasePath, client: C
      * To obtain the request config of the operation updateAlbumUser
      *
      * @param id Album ID
-     * @param userId Album user ID
+     * @param userId Album user ID, or \&quot;me\&quot; to reference the current user.
      * @param updateAlbumUserDto 
      * @return RequestConfig
      */
-    public fun updateAlbumUserRequestConfig(id: java.util.UUID, userId: java.util.UUID, updateAlbumUserDto: UpdateAlbumUserDto) : RequestConfig<UpdateAlbumUserDto> {
+    public fun updateAlbumUserRequestConfig(id: java.util.UUID, userId: kotlin.String, updateAlbumUserDto: UpdateAlbumUserDto) : RequestConfig<UpdateAlbumUserDto> {
         val localVariableBody = updateAlbumUserDto
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()

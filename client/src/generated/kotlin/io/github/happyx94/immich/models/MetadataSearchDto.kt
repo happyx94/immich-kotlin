@@ -60,7 +60,7 @@ import kotlinx.serialization.encoding.Encoder
  * @param make Filter by camera make
  * @param model Filter by camera model
  * @param ocr Filter by OCR text content
- * @param order Sort order
+ * @param order
  * @param orderBy
  * @param originalFileName Filter by original file name
  * @param originalPath Filter by original file path
@@ -191,9 +191,7 @@ public data class MetadataSearchDto (
     @Deprecated(message = "This property is deprecated.")
     val ocr: kotlin.String? = null,
 
-    /* Sort order */
     @Contextual @SerialName(value = "order")
-    @Deprecated(message = "This property is deprecated.")
     val order: AssetOrder? = null,
 
     @SerialName(value = "orderBy")
@@ -269,7 +267,6 @@ public data class MetadataSearchDto (
     val trashedBefore: java.time.OffsetDateTime? = null,
 
     @Contextual @SerialName(value = "type")
-    @Deprecated(message = "This property is deprecated.")
     val type: AssetTypeEnum? = null,
 
     /* Filter by update date (after) */
@@ -283,7 +280,6 @@ public data class MetadataSearchDto (
     val updatedBefore: java.time.OffsetDateTime? = null,
 
     @Contextual @SerialName(value = "visibility")
-    @Deprecated(message = "This property is deprecated.")
     val visibility: AssetVisibility? = null,
 
     /* Include deleted assets */

@@ -27,7 +27,6 @@ import java.io.IOException
 import okhttp3.Call
 import okhttp3.HttpUrl
 
-import io.github.happyx94.immich.models.AppriseTagsResponseDto
 import io.github.happyx94.immich.models.NotificationDeleteAllDto
 import io.github.happyx94.immich.models.NotificationDto
 import io.github.happyx94.immich.models.NotificationLevel
@@ -197,76 +196,6 @@ public open class NotificationsApi(basePath: kotlin.String = defaultBasePath, cl
         return RequestConfig(
             method = RequestMethod.DELETE,
             path = "/notifications",
-            query = localVariableQuery,
-            headers = localVariableHeaders,
-            requiresAuthentication = true,
-            body = localVariableBody
-        )
-    }
-
-    /**
-     * GET /notifications/apprise/tags
-     * Retrieve Apprise tags
-     * Retrieve the tags in the Apprise configuration set by the administrator.
-     * @return AppriseTagsResponseDto
-     * @throws IllegalStateException If the request is not correctly configured
-     * @throws IOException Rethrows the OkHttp execute method exception
-     * @throws UnsupportedOperationException If the API returns an informational or redirection response
-     * @throws ClientException If the API returns a client error response
-     * @throws ServerException If the API returns a server error response
-     */
-    @Suppress("UNCHECKED_CAST")
-    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    public fun getAppriseTags() : AppriseTagsResponseDto {
-        val localVarResponse = getAppriseTagsWithHttpInfo()
-
-        return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as AppriseTagsResponseDto
-            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
-            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
-            ResponseType.ClientError -> {
-                val localVarError = localVarResponse as ClientError<*>
-                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
-            }
-            ResponseType.ServerError -> {
-                val localVarError = localVarResponse as ServerError<*>
-                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
-            }
-        }
-    }
-
-    /**
-     * GET /notifications/apprise/tags
-     * Retrieve Apprise tags
-     * Retrieve the tags in the Apprise configuration set by the administrator.
-     * @return ApiResponse<AppriseTagsResponseDto?>
-     * @throws IllegalStateException If the request is not correctly configured
-     * @throws IOException Rethrows the OkHttp execute method exception
-     */
-    @Suppress("UNCHECKED_CAST")
-    @Throws(IllegalStateException::class, IOException::class)
-    public fun getAppriseTagsWithHttpInfo() : ApiResponse<AppriseTagsResponseDto?> {
-        val localVariableConfig = getAppriseTagsRequestConfig()
-
-        return request<Unit, AppriseTagsResponseDto>(
-            localVariableConfig
-        )
-    }
-
-    /**
-     * To obtain the request config of the operation getAppriseTags
-     *
-     * @return RequestConfig
-     */
-    public fun getAppriseTagsRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
-        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
-        localVariableHeaders["Accept"] = "application/json"
-
-        return RequestConfig(
-            method = RequestMethod.GET,
-            path = "/notifications/apprise/tags",
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

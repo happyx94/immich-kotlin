@@ -392,15 +392,6 @@ public open class ApiClient(public val baseUrl: String, public val client: Call.
     }
 
     protected fun <T> updateAuthParams(requestConfig: RequestConfig<T>) {
-        if (requestConfig.headers["x-api-key"].isNullOrEmpty()) {
-            if (apiKey["x-api-key"] != null) {
-                if (apiKeyPrefix["x-api-key"] != null) {
-                    requestConfig.headers["x-api-key"] = apiKeyPrefix["x-api-key"]!! + " " + apiKey["x-api-key"]!!
-                } else {
-                    requestConfig.headers["x-api-key"] = apiKey["x-api-key"]!!
-                }
-            }
-        }
         if (requestConfig.headers[AUTHORIZATION].isNullOrEmpty()) {
             accessTokenProvider()?.let { token ->
                 requestConfig.headers[AUTHORIZATION] = "Bearer $token"
@@ -411,6 +402,15 @@ public open class ApiClient(public val baseUrl: String, public val client: Call.
                 } else {
                 }
             }
+        if (requestConfig.headers["x-api-key"].isNullOrEmpty()) {
+            if (apiKey["x-api-key"] != null) {
+                if (apiKeyPrefix["x-api-key"] != null) {
+                    requestConfig.headers["x-api-key"] = apiKeyPrefix["x-api-key"]!! + " " + apiKey["x-api-key"]!!
+                } else {
+                    requestConfig.headers["x-api-key"] = apiKey["x-api-key"]!!
+                }
+            }
+        }
     }
 
     protected inline fun <reified I, reified T: Any?> request(requestConfig: RequestConfig<I>): ApiResponse<T?> {

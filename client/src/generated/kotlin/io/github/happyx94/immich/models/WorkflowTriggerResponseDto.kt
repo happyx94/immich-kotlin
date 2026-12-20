@@ -36,14 +36,13 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 /**
- * @param trigger Trigger type
+ * @param trigger
  * @param types Workflow types
  */
 @Serializable
 
 public data class WorkflowTriggerResponseDto (
 
-    /* Trigger type */
     @Contextual @SerialName(value = "trigger")
     val trigger: WorkflowTrigger,
 

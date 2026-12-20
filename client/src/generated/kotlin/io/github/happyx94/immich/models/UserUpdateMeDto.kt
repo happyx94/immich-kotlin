@@ -38,6 +38,7 @@ import kotlinx.serialization.encoding.Encoder
  * @param avatarColor
  * @param email User email
  * @param name User name
+ * @param password User password (deprecated, use change password endpoint)
  */
 @Serializable
 
@@ -52,7 +53,12 @@ public data class UserUpdateMeDto (
 
     /* User name */
     @SerialName(value = "name")
-    val name: kotlin.String? = null
+    val name: kotlin.String? = null,
+
+    /* User password (deprecated, use change password endpoint) */
+    @SerialName(value = "password")
+    @Deprecated(message = "This property is deprecated.")
+    val password: kotlin.String? = null
 
 ) {
 

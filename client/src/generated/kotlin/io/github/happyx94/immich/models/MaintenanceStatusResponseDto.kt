@@ -38,7 +38,6 @@ import kotlinx.serialization.encoding.Encoder
  * @param action
  * @param active
  * @param error
- * @param futoBackupsJobId FUTO Backups job ID
  * @param progress
  * @param task
  */
@@ -54,10 +53,6 @@ public data class MaintenanceStatusResponseDto (
 
     @SerialName(value = "error")
     val error: kotlin.String? = null,
-
-    /* FUTO Backups job ID */
-    @SerialName(value = "futoBackupsJobId")
-    val futoBackupsJobId: kotlin.String? = null,
 
     @SerialName(value = "progress")
     val progress: kotlin.Long? = null,

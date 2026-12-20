@@ -35,8 +35,6 @@ import io.github.happyx94.immich.models.TagCreateDto
 import io.github.happyx94.immich.models.TagResponseDto
 import io.github.happyx94.immich.models.TagUpdateDto
 import io.github.happyx94.immich.models.TagUpsertDto
-import io.github.happyx94.immich.models.TagsForAssetsDto
-import io.github.happyx94.immich.models.TagsForAssetsResponseDto
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -130,80 +128,6 @@ public open class TagsApi(basePath: kotlin.String = defaultBasePath, client: Cal
 
         return RequestConfig(
             method = RequestMethod.PUT,
-            path = "/tags/assets",
-            query = localVariableQuery,
-            headers = localVariableHeaders,
-            requiresAuthentication = true,
-            body = localVariableBody
-        )
-    }
-
-    /**
-     * DELETE /tags/assets
-     * Untag assets
-     * Remove multiple tags from multiple assets in a single request.
-     * @param tagBulkAssetsDto 
-     * @return TagBulkAssetsResponseDto
-     * @throws IllegalStateException If the request is not correctly configured
-     * @throws IOException Rethrows the OkHttp execute method exception
-     * @throws UnsupportedOperationException If the API returns an informational or redirection response
-     * @throws ClientException If the API returns a client error response
-     * @throws ServerException If the API returns a server error response
-     */
-    @Suppress("UNCHECKED_CAST")
-    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    public fun bulkUntagAssets(tagBulkAssetsDto: TagBulkAssetsDto) : TagBulkAssetsResponseDto {
-        val localVarResponse = bulkUntagAssetsWithHttpInfo(tagBulkAssetsDto = tagBulkAssetsDto)
-
-        return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as TagBulkAssetsResponseDto
-            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
-            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
-            ResponseType.ClientError -> {
-                val localVarError = localVarResponse as ClientError<*>
-                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
-            }
-            ResponseType.ServerError -> {
-                val localVarError = localVarResponse as ServerError<*>
-                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
-            }
-        }
-    }
-
-    /**
-     * DELETE /tags/assets
-     * Untag assets
-     * Remove multiple tags from multiple assets in a single request.
-     * @param tagBulkAssetsDto 
-     * @return ApiResponse<TagBulkAssetsResponseDto?>
-     * @throws IllegalStateException If the request is not correctly configured
-     * @throws IOException Rethrows the OkHttp execute method exception
-     */
-    @Suppress("UNCHECKED_CAST")
-    @Throws(IllegalStateException::class, IOException::class)
-    public fun bulkUntagAssetsWithHttpInfo(tagBulkAssetsDto: TagBulkAssetsDto) : ApiResponse<TagBulkAssetsResponseDto?> {
-        val localVariableConfig = bulkUntagAssetsRequestConfig(tagBulkAssetsDto = tagBulkAssetsDto)
-
-        return request<TagBulkAssetsDto, TagBulkAssetsResponseDto>(
-            localVariableConfig
-        )
-    }
-
-    /**
-     * To obtain the request config of the operation bulkUntagAssets
-     *
-     * @param tagBulkAssetsDto 
-     * @return RequestConfig
-     */
-    public fun bulkUntagAssetsRequestConfig(tagBulkAssetsDto: TagBulkAssetsDto) : RequestConfig<TagBulkAssetsDto> {
-        val localVariableBody = tagBulkAssetsDto
-        val localVariableQuery: MultiValueMap = mutableMapOf()
-        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
-        localVariableHeaders["Content-Type"] = "application/json"
-        localVariableHeaders["Accept"] = "application/json"
-
-        return RequestConfig(
-            method = RequestMethod.DELETE,
             path = "/tags/assets",
             query = localVariableQuery,
             headers = localVariableHeaders,
@@ -501,80 +425,6 @@ public open class TagsApi(basePath: kotlin.String = defaultBasePath, client: Cal
     }
 
     /**
-     * POST /tags/assets/search
-     * Retrieve tags for assets
-     * Retrieve all tags associated with the specified assets.
-     * @param tagsForAssetsDto 
-     * @return kotlin.collections.List<TagsForAssetsResponseDto>
-     * @throws IllegalStateException If the request is not correctly configured
-     * @throws IOException Rethrows the OkHttp execute method exception
-     * @throws UnsupportedOperationException If the API returns an informational or redirection response
-     * @throws ClientException If the API returns a client error response
-     * @throws ServerException If the API returns a server error response
-     */
-    @Suppress("UNCHECKED_CAST")
-    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    public fun queryTagsForAssets(tagsForAssetsDto: TagsForAssetsDto) : kotlin.collections.List<TagsForAssetsResponseDto> {
-        val localVarResponse = queryTagsForAssetsWithHttpInfo(tagsForAssetsDto = tagsForAssetsDto)
-
-        return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.collections.List<TagsForAssetsResponseDto>
-            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
-            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
-            ResponseType.ClientError -> {
-                val localVarError = localVarResponse as ClientError<*>
-                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
-            }
-            ResponseType.ServerError -> {
-                val localVarError = localVarResponse as ServerError<*>
-                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
-            }
-        }
-    }
-
-    /**
-     * POST /tags/assets/search
-     * Retrieve tags for assets
-     * Retrieve all tags associated with the specified assets.
-     * @param tagsForAssetsDto 
-     * @return ApiResponse<kotlin.collections.List<TagsForAssetsResponseDto>?>
-     * @throws IllegalStateException If the request is not correctly configured
-     * @throws IOException Rethrows the OkHttp execute method exception
-     */
-    @Suppress("UNCHECKED_CAST")
-    @Throws(IllegalStateException::class, IOException::class)
-    public fun queryTagsForAssetsWithHttpInfo(tagsForAssetsDto: TagsForAssetsDto) : ApiResponse<kotlin.collections.List<TagsForAssetsResponseDto>?> {
-        val localVariableConfig = queryTagsForAssetsRequestConfig(tagsForAssetsDto = tagsForAssetsDto)
-
-        return request<TagsForAssetsDto, kotlin.collections.List<TagsForAssetsResponseDto>>(
-            localVariableConfig
-        )
-    }
-
-    /**
-     * To obtain the request config of the operation queryTagsForAssets
-     *
-     * @param tagsForAssetsDto 
-     * @return RequestConfig
-     */
-    public fun queryTagsForAssetsRequestConfig(tagsForAssetsDto: TagsForAssetsDto) : RequestConfig<TagsForAssetsDto> {
-        val localVariableBody = tagsForAssetsDto
-        val localVariableQuery: MultiValueMap = mutableMapOf()
-        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
-        localVariableHeaders["Content-Type"] = "application/json"
-        localVariableHeaders["Accept"] = "application/json"
-
-        return RequestConfig(
-            method = RequestMethod.POST,
-            path = "/tags/assets/search",
-            query = localVariableQuery,
-            headers = localVariableHeaders,
-            requiresAuthentication = true,
-            body = localVariableBody
-        )
-    }
-
-    /**
      * PUT /tags/{id}/assets
      * Tag assets
      * Add a tag to all the specified assets.
@@ -729,7 +579,7 @@ public open class TagsApi(basePath: kotlin.String = defaultBasePath, client: Cal
     }
 
     /**
-     * PATCH /tags/{id}
+     * PUT /tags/{id}
      * Update a tag
      * Update an existing tag identified by its ID.
      * @param id 
@@ -743,7 +593,9 @@ public open class TagsApi(basePath: kotlin.String = defaultBasePath, client: Cal
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateTag(id: java.util.UUID, tagUpdateDto: TagUpdateDto) : TagResponseDto {
+        @Suppress("DEPRECATION")
         val localVarResponse = updateTagWithHttpInfo(id = id, tagUpdateDto = tagUpdateDto)
 
         return when (localVarResponse.responseType) {
@@ -762,7 +614,7 @@ public open class TagsApi(basePath: kotlin.String = defaultBasePath, client: Cal
     }
 
     /**
-     * PATCH /tags/{id}
+     * PUT /tags/{id}
      * Update a tag
      * Update an existing tag identified by its ID.
      * @param id 
@@ -773,7 +625,9 @@ public open class TagsApi(basePath: kotlin.String = defaultBasePath, client: Cal
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateTagWithHttpInfo(id: java.util.UUID, tagUpdateDto: TagUpdateDto) : ApiResponse<TagResponseDto?> {
+        @Suppress("DEPRECATION")
         val localVariableConfig = updateTagRequestConfig(id = id, tagUpdateDto = tagUpdateDto)
 
         return request<TagUpdateDto, TagResponseDto>(
@@ -788,6 +642,7 @@ public open class TagsApi(basePath: kotlin.String = defaultBasePath, client: Cal
      * @param tagUpdateDto 
      * @return RequestConfig
      */
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateTagRequestConfig(id: java.util.UUID, tagUpdateDto: TagUpdateDto) : RequestConfig<TagUpdateDto> {
         val localVariableBody = tagUpdateDto
         val localVariableQuery: MultiValueMap = mutableMapOf()
@@ -796,7 +651,7 @@ public open class TagsApi(basePath: kotlin.String = defaultBasePath, client: Cal
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
-            method = RequestMethod.PATCH,
+            method = RequestMethod.PUT,
             path = "/tags/{id}".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,

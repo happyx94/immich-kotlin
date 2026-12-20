@@ -63,7 +63,7 @@ public data class SharedLinkCreateDto (
 
     /* Allow uploads */
     @SerialName(value = "allowUpload")
-    val allowUpload: kotlin.Boolean? = false,
+    val allowUpload: kotlin.Boolean? = null,
 
     /* Asset IDs (for individual assets) */
     @SerialName(value = "assetIds")

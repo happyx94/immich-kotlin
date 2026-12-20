@@ -36,7 +36,7 @@ import kotlinx.serialization.encoding.Encoder
 /**
  * Plugin trigger type
  *
- * Values: AssetCreate,AssetMetadataExtraction,AssetOcrExtraction,AssetTagged,unknown_default_open_api
+ * Values: AssetCreate,AssetMetadataExtraction,AssetTagged,unknown_default_open_api
  */
 @Serializable(with = WorkflowTriggerSerializer::class)
 public enum class WorkflowTrigger(public val value: kotlin.String) {
@@ -46,9 +46,6 @@ public enum class WorkflowTrigger(public val value: kotlin.String) {
 
     @SerialName(value = "AssetMetadataExtraction")
     AssetMetadataExtraction("AssetMetadataExtraction"),
-
-    @SerialName(value = "AssetOcrExtraction")
-    AssetOcrExtraction("AssetOcrExtraction"),
 
     @SerialName(value = "AssetTagged")
     AssetTagged("AssetTagged"),

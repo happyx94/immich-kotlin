@@ -44,7 +44,7 @@ public data class PluginTemplateStepResponseDto (
 
     /* Step configuration */
     @Contextual @SerialName(value = "config")
-    val config: kotlin.collections.Map<kotlin.String, kotlinx.serialization.json.JsonElement?>?,
+    val config: kotlin.collections.Map<kotlin.String, kotlinx.serialization.json.JsonElement>?,
 
     /* Step plugin method */
     @SerialName(value = "method")

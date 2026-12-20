@@ -52,7 +52,7 @@ public data class SyncUserMetadataV1 (
 
     /* User metadata value */
     @Contextual @SerialName(value = "value")
-    val `value`: kotlin.collections.Map<kotlin.String, kotlinx.serialization.json.JsonElement?>
+    val `value`: kotlin.collections.Map<kotlin.String, kotlinx.serialization.json.JsonElement>
 
 ) {
 

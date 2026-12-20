@@ -39,7 +39,6 @@ import kotlinx.serialization.encoding.Encoder
  * @param albumThumbnailAssetId Album thumbnail asset ID
  * @param description Album description
  * @param isActivityEnabled Enable activity feed
- * @param isPinned Is album pinned
  * @param order
  */
 @Serializable
@@ -61,10 +60,6 @@ public data class UpdateAlbumDto (
     /* Enable activity feed */
     @SerialName(value = "isActivityEnabled")
     val isActivityEnabled: kotlin.Boolean? = null,
-
-    /* Is album pinned */
-    @SerialName(value = "isPinned")
-    val isPinned: kotlin.Boolean? = null,
 
     @Contextual @SerialName(value = "order")
     val order: AssetOrder? = null

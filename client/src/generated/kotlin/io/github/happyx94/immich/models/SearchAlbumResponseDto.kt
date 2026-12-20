@@ -23,6 +23,8 @@
 
 package io.github.happyx94.immich.models
 
+import io.github.happyx94.immich.models.AlbumResponseDto
+import io.github.happyx94.immich.models.SearchFacetResponseDto
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
@@ -34,20 +36,28 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 /**
- * @param response Response returned by @simplewebauthn/browser's `startAuthentication()`
- * @param name Passkey name
+ * @param count Number of albums in this page
+ * @param facets
+ * @param items
+ * @param total Total number of matching albums
  */
 @Serializable
 
-public data class PasskeyRegistrationFinishDto (
+public data class SearchAlbumResponseDto (
 
-    /* Response returned by @simplewebauthn/browser's `startAuthentication()` */
-    @Contextual @SerialName(value = "response")
-    val response: kotlinx.serialization.json.JsonElement?,
+    /* Number of albums in this page */
+    @SerialName(value = "count")
+    val count: kotlin.Long,
 
-    /* Passkey name */
-    @SerialName(value = "name")
-    val name: kotlin.String? = null
+    @SerialName(value = "facets")
+    val facets: kotlin.collections.List<SearchFacetResponseDto>,
+
+    @SerialName(value = "items")
+    val items: kotlin.collections.List<AlbumResponseDto>,
+
+    /* Total number of matching albums */
+    @SerialName(value = "total")
+    val total: kotlin.Long
 
 ) {
 

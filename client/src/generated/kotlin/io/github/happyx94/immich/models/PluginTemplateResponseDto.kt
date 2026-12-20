@@ -40,7 +40,7 @@ import kotlinx.serialization.encoding.Encoder
  * @param key Template key (unique across all templates)
  * @param steps Workflow steps
  * @param title Template title
- * @param trigger Workflow trigger
+ * @param trigger
  * @param uiHints Ui hints, for example \"smart-album\"
  */
 @Serializable
@@ -63,7 +63,6 @@ public data class PluginTemplateResponseDto (
     @SerialName(value = "title")
     val title: kotlin.String,
 
-    /* Workflow trigger */
     @Contextual @SerialName(value = "trigger")
     val trigger: WorkflowTrigger,
 

@@ -219,9 +219,7 @@ public open class SystemConfigApi(basePath: kotlin.String = defaultBasePath, cli
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    @Deprecated(message = "This operation is deprecated.")
     public fun getStorageTemplateOptions() : SystemConfigTemplateStorageOptionDto {
-        @Suppress("DEPRECATION")
         val localVarResponse = getStorageTemplateOptionsWithHttpInfo()
 
         return when (localVarResponse.responseType) {
@@ -249,9 +247,7 @@ public open class SystemConfigApi(basePath: kotlin.String = defaultBasePath, cli
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    @Deprecated(message = "This operation is deprecated.")
     public fun getStorageTemplateOptionsWithHttpInfo() : ApiResponse<SystemConfigTemplateStorageOptionDto?> {
-        @Suppress("DEPRECATION")
         val localVariableConfig = getStorageTemplateOptionsRequestConfig()
 
         return request<Unit, SystemConfigTemplateStorageOptionDto>(
@@ -264,7 +260,6 @@ public open class SystemConfigApi(basePath: kotlin.String = defaultBasePath, cli
      *
      * @return RequestConfig
      */
-    @Deprecated(message = "This operation is deprecated.")
     public fun getStorageTemplateOptionsRequestConfig() : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()

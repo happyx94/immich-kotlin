@@ -36,7 +36,7 @@ import kotlinx.serialization.encoding.Encoder
 /**
  * Maintenance action
  *
- * Values: start,end,select_database_restore,restore_database,rollback,unknown_default_open_api
+ * Values: start,end,select_database_restore,restore_database,unknown_default_open_api
  */
 @Serializable(with = MaintenanceActionSerializer::class)
 public enum class MaintenanceAction(public val value: kotlin.String) {
@@ -52,9 +52,6 @@ public enum class MaintenanceAction(public val value: kotlin.String) {
 
     @SerialName(value = "restore_database")
     restore_database("restore_database"),
-
-    @SerialName(value = "rollback")
-    rollback("rollback"),
 
     @SerialName(value = "unknown_default_open_api")
     unknown_default_open_api("unknown_default_open_api");

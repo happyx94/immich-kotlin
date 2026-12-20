@@ -27,12 +27,11 @@ import io.github.happyx94.immich.models.UserConfigFFmpegDto
 import io.github.happyx94.immich.models.UserConfigImageDto
 import io.github.happyx94.immich.models.UserConfigMachineLearningDto
 import io.github.happyx94.immich.models.UserConfigMapDto
-import io.github.happyx94.immich.models.UserConfigNotificationsDto
 import io.github.happyx94.immich.models.UserConfigOAuthDto
-import io.github.happyx94.immich.models.UserConfigPasskeyDto
 import io.github.happyx94.immich.models.UserConfigPasswordLoginDto
 import io.github.happyx94.immich.models.UserConfigReverseGeocodingDto
 import io.github.happyx94.immich.models.UserConfigServerDto
+import io.github.happyx94.immich.models.UserConfigThemeDto
 import io.github.happyx94.immich.models.UserConfigTrashDto
 import io.github.happyx94.immich.models.UserConfigUserDto
 
@@ -52,12 +51,11 @@ import kotlinx.serialization.encoding.Encoder
  * @param image
  * @param machineLearning
  * @param map
- * @param notifications
  * @param oauth
- * @param passkey
  * @param passwordLogin
  * @param reverseGeocoding
  * @param server
+ * @param theme
  * @param trash
  * @param user
  */
@@ -77,14 +75,8 @@ public data class UserConfigDto (
     @SerialName(value = "map")
     val map: UserConfigMapDto,
 
-    @SerialName(value = "notifications")
-    val notifications: UserConfigNotificationsDto,
-
     @SerialName(value = "oauth")
     val oauth: UserConfigOAuthDto,
-
-    @SerialName(value = "passkey")
-    val passkey: UserConfigPasskeyDto,
 
     @SerialName(value = "passwordLogin")
     val passwordLogin: UserConfigPasswordLoginDto,
@@ -94,6 +86,9 @@ public data class UserConfigDto (
 
     @SerialName(value = "server")
     val server: UserConfigServerDto,
+
+    @SerialName(value = "theme")
+    val theme: UserConfigThemeDto,
 
     @SerialName(value = "trash")
     val trash: UserConfigTrashDto,

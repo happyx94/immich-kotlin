@@ -501,7 +501,7 @@ public open class StacksApi(basePath: kotlin.String = defaultBasePath, client: C
     }
 
     /**
-     * PATCH /stacks/{id}
+     * PUT /stacks/{id}
      * Update a stack
      * Update an existing stack by its ID.
      * @param id 
@@ -515,7 +515,9 @@ public open class StacksApi(basePath: kotlin.String = defaultBasePath, client: C
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateStack(id: java.util.UUID, stackUpdateDto: StackUpdateDto) : StackResponseDto {
+        @Suppress("DEPRECATION")
         val localVarResponse = updateStackWithHttpInfo(id = id, stackUpdateDto = stackUpdateDto)
 
         return when (localVarResponse.responseType) {
@@ -534,7 +536,7 @@ public open class StacksApi(basePath: kotlin.String = defaultBasePath, client: C
     }
 
     /**
-     * PATCH /stacks/{id}
+     * PUT /stacks/{id}
      * Update a stack
      * Update an existing stack by its ID.
      * @param id 
@@ -545,7 +547,9 @@ public open class StacksApi(basePath: kotlin.String = defaultBasePath, client: C
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateStackWithHttpInfo(id: java.util.UUID, stackUpdateDto: StackUpdateDto) : ApiResponse<StackResponseDto?> {
+        @Suppress("DEPRECATION")
         val localVariableConfig = updateStackRequestConfig(id = id, stackUpdateDto = stackUpdateDto)
 
         return request<StackUpdateDto, StackResponseDto>(
@@ -560,6 +564,7 @@ public open class StacksApi(basePath: kotlin.String = defaultBasePath, client: C
      * @param stackUpdateDto 
      * @return RequestConfig
      */
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateStackRequestConfig(id: java.util.UUID, stackUpdateDto: StackUpdateDto) : RequestConfig<StackUpdateDto> {
         val localVariableBody = stackUpdateDto
         val localVariableQuery: MultiValueMap = mutableMapOf()
@@ -568,7 +573,7 @@ public open class StacksApi(basePath: kotlin.String = defaultBasePath, client: C
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
-            method = RequestMethod.PATCH,
+            method = RequestMethod.PUT,
             path = "/stacks/{id}".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,

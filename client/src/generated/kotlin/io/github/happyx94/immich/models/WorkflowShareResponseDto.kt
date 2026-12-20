@@ -39,7 +39,7 @@ import kotlinx.serialization.encoding.Encoder
  * @param description Workflow description
  * @param name Workflow name
  * @param steps Workflow steps
- * @param trigger Workflow trigger type
+ * @param trigger
  */
 @Serializable
 
@@ -57,7 +57,6 @@ public data class WorkflowShareResponseDto (
     @SerialName(value = "steps")
     val steps: kotlin.collections.List<WorkflowShareStepDto>,
 
-    /* Workflow trigger type */
     @Contextual @SerialName(value = "trigger")
     val trigger: WorkflowTrigger
 

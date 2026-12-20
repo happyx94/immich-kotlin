@@ -36,7 +36,7 @@ import kotlinx.serialization.encoding.Encoder
 /**
  * Job name
  *
- * Values: AssetDelete,AssetDeleteCheck,AssetDetectFacesQueueAll,AssetDetectFaces,AssetDetectDuplicatesQueueAll,AssetDetectDuplicates,AssetEditThumbnailGeneration,AssetEncodeVideoQueueAll,AssetEncodeVideo,AssetEmptyTrash,AssetExtractMetadataQueueAll,AssetExtractMetadata,AssetFileMigration,AssetGenerateThumbnailsQueueAll,AssetGenerateThumbnails,AssetUploadCleanup,AssetUploadCleanupQueueAll,AuditTableCleanup,AuthChallengeCleanup,DatabaseBackup,FacialRecognitionQueueAll,FacialRecognition,FileDelete,FileMigrationQueueAll,LibraryDeleteCheck,LibraryDelete,LibraryRemoveAsset,LibrarySyncFilesQueueAll,LibrarySyncFiles,LibraryScanQueueAll,HlsSessionCleanup,MemoryCleanup,MemoryGenerate,NotificationsCleanup,NotifyUserSignup,NotifyAlbumInvite,NotifyAlbumUpdate,UserDelete,UserDeleteCheck,UserSyncUsage,PersonCleanup,PersonFileMigration,PersonGenerateThumbnail,SessionCleanup,SendMail,SendApprise,SidecarQueueAll,SidecarCheck,SidecarWrite,SmartSearchQueueAll,SmartSearch,StorageTemplateMigration,StorageTemplateMigrationSingle,TagCleanup,VersionCheck,OcrQueueAll,Ocr,WorkflowAssetTrigger,IntegrityUntrackedFilesQueueAll,IntegrityUntrackedFiles,IntegrityUntrackedRefresh,IntegrityMissingFilesQueueAll,IntegrityMissingFiles,IntegrityMissingFilesRefresh,IntegrityChecksumFiles,IntegrityChecksumFilesRefresh,IntegrityDeleteReportType,IntegrityDeleteReports,unknown_default_open_api
+ * Values: AssetDelete,AssetDeleteCheck,AssetDetectFacesQueueAll,AssetDetectFaces,AssetDetectDuplicatesQueueAll,AssetDetectDuplicates,AssetEditThumbnailGeneration,AssetEncodeVideoQueueAll,AssetEncodeVideo,AssetEmptyTrash,AssetExtractMetadataQueueAll,AssetExtractMetadata,AssetFileMigration,AssetGenerateThumbnailsQueueAll,AssetGenerateThumbnails,AuditTableCleanup,DatabaseBackup,FacialRecognitionQueueAll,FacialRecognition,FileDelete,FileMigrationQueueAll,LibraryDeleteCheck,LibraryDelete,LibraryRemoveAsset,LibraryScanAssetsQueueAll,LibrarySyncAssets,LibrarySyncFilesQueueAll,LibrarySyncFiles,LibraryScanQueueAll,HlsSessionCleanup,MemoryCleanup,MemoryGenerate,NotificationsCleanup,NotifyUserSignup,NotifyAlbumInvite,NotifyAlbumUpdate,UserDelete,UserDeleteCheck,UserSyncUsage,PersonCleanup,PersonFileMigration,PersonGenerateThumbnail,SessionCleanup,SendMail,SidecarQueueAll,SidecarCheck,SidecarWrite,SmartSearchQueueAll,SmartSearch,StorageTemplateMigration,StorageTemplateMigrationSingle,TagCleanup,VersionCheck,OcrQueueAll,Ocr,WorkflowAssetTrigger,IntegrityUntrackedFilesQueueAll,IntegrityUntrackedFiles,IntegrityUntrackedRefresh,IntegrityMissingFilesQueueAll,IntegrityMissingFiles,IntegrityMissingFilesRefresh,IntegrityChecksumFiles,IntegrityChecksumFilesRefresh,IntegrityDeleteReportType,IntegrityDeleteReports,unknown_default_open_api
  */
 @Serializable(with = JobNameSerializer::class)
 public enum class JobName(public val value: kotlin.String) {
@@ -86,17 +86,8 @@ public enum class JobName(public val value: kotlin.String) {
     @SerialName(value = "AssetGenerateThumbnails")
     AssetGenerateThumbnails("AssetGenerateThumbnails"),
 
-    @SerialName(value = "AssetUploadCleanup")
-    AssetUploadCleanup("AssetUploadCleanup"),
-
-    @SerialName(value = "AssetUploadCleanupQueueAll")
-    AssetUploadCleanupQueueAll("AssetUploadCleanupQueueAll"),
-
     @SerialName(value = "AuditTableCleanup")
     AuditTableCleanup("AuditTableCleanup"),
-
-    @SerialName(value = "AuthChallengeCleanup")
-    AuthChallengeCleanup("AuthChallengeCleanup"),
 
     @SerialName(value = "DatabaseBackup")
     DatabaseBackup("DatabaseBackup"),
@@ -121,6 +112,12 @@ public enum class JobName(public val value: kotlin.String) {
 
     @SerialName(value = "LibraryRemoveAsset")
     LibraryRemoveAsset("LibraryRemoveAsset"),
+
+    @SerialName(value = "LibraryScanAssetsQueueAll")
+    LibraryScanAssetsQueueAll("LibraryScanAssetsQueueAll"),
+
+    @SerialName(value = "LibrarySyncAssets")
+    LibrarySyncAssets("LibrarySyncAssets"),
 
     @SerialName(value = "LibrarySyncFilesQueueAll")
     LibrarySyncFilesQueueAll("LibrarySyncFilesQueueAll"),
@@ -175,9 +172,6 @@ public enum class JobName(public val value: kotlin.String) {
 
     @SerialName(value = "SendMail")
     SendMail("SendMail"),
-
-    @SerialName(value = "SendApprise")
-    SendApprise("SendApprise"),
 
     @SerialName(value = "SidecarQueueAll")
     SidecarQueueAll("SidecarQueueAll"),

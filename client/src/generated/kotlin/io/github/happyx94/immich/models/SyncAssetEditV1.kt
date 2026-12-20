@@ -58,7 +58,7 @@ public data class SyncAssetEditV1 (
 
     /* Edit parameters */
     @Contextual @SerialName(value = "parameters")
-    val parameters: kotlin.collections.Map<kotlin.String, kotlinx.serialization.json.JsonElement?>,
+    val parameters: kotlin.collections.Map<kotlin.String, kotlinx.serialization.json.JsonElement>,
 
     /* Edit sequence */
     @SerialName(value = "sequence")

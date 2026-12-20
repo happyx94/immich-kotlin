@@ -62,11 +62,11 @@ public data class SessionResponseDto (
 
     /* Device OS */
     @SerialName(value = "deviceOS")
-    val deviceOS: kotlin.String?,
+    val deviceOS: kotlin.String,
 
     /* Device type */
     @SerialName(value = "deviceType")
-    val deviceType: kotlin.String?,
+    val deviceType: kotlin.String,
 
     /* Session ID */
     @Contextual @SerialName(value = "id")

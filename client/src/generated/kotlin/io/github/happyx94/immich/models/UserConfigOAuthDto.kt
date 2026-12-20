@@ -37,7 +37,6 @@ import kotlinx.serialization.encoding.Encoder
  * @param autoLaunch Auto launch
  * @param buttonText Button text
  * @param enabled Enabled
- * @param accountManagementUrl Account management URL
  */
 @Serializable
 
@@ -53,11 +52,7 @@ public data class UserConfigOAuthDto (
 
     /* Enabled */
     @SerialName(value = "enabled")
-    val enabled: kotlin.Boolean,
-
-    /* Account management URL */
-    @SerialName(value = "accountManagementUrl")
-    val accountManagementUrl: kotlin.String? = ""
+    val enabled: kotlin.Boolean
 
 ) {
 

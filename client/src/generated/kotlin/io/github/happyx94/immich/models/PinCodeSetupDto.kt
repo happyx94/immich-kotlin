@@ -34,13 +34,13 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 /**
- * @param pinCode PIN code (6 digits)
+ * @param pinCode PIN code (4-6 digits)
  */
 @Serializable
 
 public data class PinCodeSetupDto (
 
-    /* PIN code (6 digits) */
+    /* PIN code (4-6 digits) */
     @SerialName(value = "pinCode")
     val pinCode: kotlin.String
 

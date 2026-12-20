@@ -48,7 +48,7 @@ public data class SignUpDto (
 
     /* User name */
     @SerialName(value = "name")
-    val name: kotlin.String?,
+    val name: kotlin.String,
 
     /* User password */
     @SerialName(value = "password")

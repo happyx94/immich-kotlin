@@ -37,10 +37,10 @@ import kotlinx.serialization.encoding.Encoder
 /**
  * @param email User email
  * @param name User name
+ * @param password User password
  * @param avatarColor
  * @param isAdmin Grant admin privileges
  * @param notify Send notification email
- * @param password User password (required unless OAuth is enabled)
  * @param pinCode PIN code
  * @param quotaSizeInBytes Storage quota in bytes
  * @param shouldChangePassword Require password change on next login
@@ -56,7 +56,11 @@ public data class UserAdminCreateDto (
 
     /* User name */
     @SerialName(value = "name")
-    val name: kotlin.String?,
+    val name: kotlin.String,
+
+    /* User password */
+    @SerialName(value = "password")
+    val password: kotlin.String,
 
     @Contextual @SerialName(value = "avatarColor")
     val avatarColor: UserAvatarColor? = null,
@@ -68,10 +72,6 @@ public data class UserAdminCreateDto (
     /* Send notification email */
     @SerialName(value = "notify")
     val notify: kotlin.Boolean? = null,
-
-    /* User password (required unless OAuth is enabled) */
-    @SerialName(value = "password")
-    val password: kotlin.String? = null,
 
     /* PIN code */
     @SerialName(value = "pinCode")

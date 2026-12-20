@@ -1079,7 +1079,7 @@ public open class UsersApi(basePath: kotlin.String = defaultBasePath, client: Ca
     }
 
     /**
-     * PATCH /users/me/preferences
+     * PUT /users/me/preferences
      * Update my preferences
      * Update the preferences of the current user.
      * @param userPreferencesUpdateDto 
@@ -1092,7 +1092,9 @@ public open class UsersApi(basePath: kotlin.String = defaultBasePath, client: Ca
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateMyPreferences(userPreferencesUpdateDto: UserPreferencesUpdateDto) : UserPreferencesResponseDto {
+        @Suppress("DEPRECATION")
         val localVarResponse = updateMyPreferencesWithHttpInfo(userPreferencesUpdateDto = userPreferencesUpdateDto)
 
         return when (localVarResponse.responseType) {
@@ -1111,7 +1113,7 @@ public open class UsersApi(basePath: kotlin.String = defaultBasePath, client: Ca
     }
 
     /**
-     * PATCH /users/me/preferences
+     * PUT /users/me/preferences
      * Update my preferences
      * Update the preferences of the current user.
      * @param userPreferencesUpdateDto 
@@ -1121,7 +1123,9 @@ public open class UsersApi(basePath: kotlin.String = defaultBasePath, client: Ca
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateMyPreferencesWithHttpInfo(userPreferencesUpdateDto: UserPreferencesUpdateDto) : ApiResponse<UserPreferencesResponseDto?> {
+        @Suppress("DEPRECATION")
         val localVariableConfig = updateMyPreferencesRequestConfig(userPreferencesUpdateDto = userPreferencesUpdateDto)
 
         return request<UserPreferencesUpdateDto, UserPreferencesResponseDto>(
@@ -1135,6 +1139,7 @@ public open class UsersApi(basePath: kotlin.String = defaultBasePath, client: Ca
      * @param userPreferencesUpdateDto 
      * @return RequestConfig
      */
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateMyPreferencesRequestConfig(userPreferencesUpdateDto: UserPreferencesUpdateDto) : RequestConfig<UserPreferencesUpdateDto> {
         val localVariableBody = userPreferencesUpdateDto
         val localVariableQuery: MultiValueMap = mutableMapOf()
@@ -1143,7 +1148,7 @@ public open class UsersApi(basePath: kotlin.String = defaultBasePath, client: Ca
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
-            method = RequestMethod.PATCH,
+            method = RequestMethod.PUT,
             path = "/users/me/preferences",
             query = localVariableQuery,
             headers = localVariableHeaders,
@@ -1153,7 +1158,7 @@ public open class UsersApi(basePath: kotlin.String = defaultBasePath, client: Ca
     }
 
     /**
-     * PATCH /users/me
+     * PUT /users/me
      * Update current user
      * Update the current user making the API request.
      * @param userUpdateMeDto 
@@ -1166,7 +1171,9 @@ public open class UsersApi(basePath: kotlin.String = defaultBasePath, client: Ca
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateMyUser(userUpdateMeDto: UserUpdateMeDto) : UserAdminResponseDto {
+        @Suppress("DEPRECATION")
         val localVarResponse = updateMyUserWithHttpInfo(userUpdateMeDto = userUpdateMeDto)
 
         return when (localVarResponse.responseType) {
@@ -1185,7 +1192,7 @@ public open class UsersApi(basePath: kotlin.String = defaultBasePath, client: Ca
     }
 
     /**
-     * PATCH /users/me
+     * PUT /users/me
      * Update current user
      * Update the current user making the API request.
      * @param userUpdateMeDto 
@@ -1195,7 +1202,9 @@ public open class UsersApi(basePath: kotlin.String = defaultBasePath, client: Ca
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateMyUserWithHttpInfo(userUpdateMeDto: UserUpdateMeDto) : ApiResponse<UserAdminResponseDto?> {
+        @Suppress("DEPRECATION")
         val localVariableConfig = updateMyUserRequestConfig(userUpdateMeDto = userUpdateMeDto)
 
         return request<UserUpdateMeDto, UserAdminResponseDto>(
@@ -1209,6 +1218,7 @@ public open class UsersApi(basePath: kotlin.String = defaultBasePath, client: Ca
      * @param userUpdateMeDto 
      * @return RequestConfig
      */
+    @Deprecated(message = "This operation is deprecated.")
     public fun updateMyUserRequestConfig(userUpdateMeDto: UserUpdateMeDto) : RequestConfig<UserUpdateMeDto> {
         val localVariableBody = userUpdateMeDto
         val localVariableQuery: MultiValueMap = mutableMapOf()
@@ -1217,7 +1227,7 @@ public open class UsersApi(basePath: kotlin.String = defaultBasePath, client: Ca
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
-            method = RequestMethod.PATCH,
+            method = RequestMethod.PUT,
             path = "/users/me",
             query = localVariableQuery,
             headers = localVariableHeaders,

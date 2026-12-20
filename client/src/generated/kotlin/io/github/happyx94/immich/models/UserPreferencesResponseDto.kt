@@ -24,7 +24,6 @@
 package io.github.happyx94.immich.models
 
 import io.github.happyx94.immich.models.AlbumsResponse
-import io.github.happyx94.immich.models.AppriseNotificationsResponse
 import io.github.happyx94.immich.models.CastResponse
 import io.github.happyx94.immich.models.DownloadResponse
 import io.github.happyx94.immich.models.EmailNotificationsResponse
@@ -48,7 +47,6 @@ import kotlinx.serialization.encoding.Encoder
 
 /**
  * @param albums
- * @param appriseNotifications
  * @param cast
  * @param download
  * @param emailNotifications
@@ -67,9 +65,6 @@ public data class UserPreferencesResponseDto (
 
     @SerialName(value = "albums")
     val albums: AlbumsResponse,
-
-    @SerialName(value = "appriseNotifications")
-    val appriseNotifications: AppriseNotificationsResponse,
 
     @SerialName(value = "cast")
     val cast: CastResponse,

@@ -42,7 +42,7 @@ import kotlinx.serialization.encoding.Encoder
  * @param name User name
  * @param profileChangedAt Profile change date
  * @param profileImagePath Profile image path
- * @param role Access role
+ * @param role
  */
 @Serializable
 
@@ -61,7 +61,7 @@ public data class PeopleUserResponseDto (
 
     /* User name */
     @SerialName(value = "name")
-    val name: kotlin.String?,
+    val name: kotlin.String,
 
     /* Profile change date */
     @Contextual @SerialName(value = "profileChangedAt")
@@ -69,9 +69,8 @@ public data class PeopleUserResponseDto (
 
     /* Profile image path */
     @SerialName(value = "profileImagePath")
-    val profileImagePath: kotlin.String?,
+    val profileImagePath: kotlin.String,
 
-    /* Access role */
     @Contextual @SerialName(value = "role")
     val role: PersonUserRole
 

@@ -48,7 +48,7 @@ public data class PersonOtherResponseDto (
     val birthDate: kotlin.String?,
 
     @SerialName(value = "name")
-    val name: kotlin.String?,
+    val name: kotlin.String,
 
     @Contextual @SerialName(value = "role")
     val role: PersonUserRole,

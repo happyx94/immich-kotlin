@@ -24,7 +24,6 @@
 package io.github.happyx94.immich.models
 
 import io.github.happyx94.immich.models.AlbumsUpdate
-import io.github.happyx94.immich.models.AppriseNotificationsUpdate
 import io.github.happyx94.immich.models.AvatarUpdate
 import io.github.happyx94.immich.models.CastUpdate
 import io.github.happyx94.immich.models.DownloadUpdate
@@ -49,7 +48,6 @@ import kotlinx.serialization.encoding.Encoder
 
 /**
  * @param albums
- * @param appriseNotifications
  * @param avatar
  * @param cast
  * @param download
@@ -69,9 +67,6 @@ public data class UserPreferencesUpdateDto (
 
     @SerialName(value = "albums")
     val albums: AlbumsUpdate? = null,
-
-    @SerialName(value = "appriseNotifications")
-    val appriseNotifications: AppriseNotificationsUpdate? = null,
 
     @SerialName(value = "avatar")
     val avatar: AvatarUpdate? = null,

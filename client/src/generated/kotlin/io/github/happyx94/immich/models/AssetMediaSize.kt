@@ -36,10 +36,13 @@ import kotlinx.serialization.encoding.Encoder
 /**
  * Asset media size
  *
- * Values: fullsize,preview,thumbnail,unknown_default_open_api
+ * Values: original,fullsize,preview,thumbnail,unknown_default_open_api
  */
 @Serializable(with = AssetMediaSizeSerializer::class)
 public enum class AssetMediaSize(public val value: kotlin.String) {
+
+    @SerialName(value = "original")
+    original("original"),
 
     @SerialName(value = "fullsize")
     fullsize("fullsize"),

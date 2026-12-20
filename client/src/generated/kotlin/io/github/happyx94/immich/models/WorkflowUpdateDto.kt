@@ -41,7 +41,7 @@ import kotlinx.serialization.encoding.Encoder
  * @param logging Workflow logs run results
  * @param name Workflow name
  * @param steps
- * @param trigger Workflow trigger type
+ * @param trigger
  */
 @Serializable
 
@@ -66,7 +66,6 @@ public data class WorkflowUpdateDto (
     @SerialName(value = "steps")
     val steps: kotlin.collections.List<WorkflowStepDto>? = null,
 
-    /* Workflow trigger type */
     @Contextual @SerialName(value = "trigger")
     val trigger: WorkflowTrigger? = null
 

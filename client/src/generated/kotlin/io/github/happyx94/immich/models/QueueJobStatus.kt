@@ -36,7 +36,7 @@ import kotlinx.serialization.encoding.Encoder
 /**
  * Queue job status
  *
- * Values: active,failed,completed,delayed,waiting,unknown_default_open_api
+ * Values: active,failed,completed,delayed,waiting,paused,unknown_default_open_api
  */
 @Serializable(with = QueueJobStatusSerializer::class)
 public enum class QueueJobStatus(public val value: kotlin.String) {
@@ -55,6 +55,9 @@ public enum class QueueJobStatus(public val value: kotlin.String) {
 
     @SerialName(value = "waiting")
     waiting("waiting"),
+
+    @SerialName(value = "paused")
+    paused("paused"),
 
     @SerialName(value = "unknown_default_open_api")
     unknown_default_open_api("unknown_default_open_api");

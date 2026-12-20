@@ -59,7 +59,7 @@ public data class UserResponseDto (
 
     /* User name */
     @SerialName(value = "name")
-    val name: kotlin.String?,
+    val name: kotlin.String,
 
     /* Profile change date */
     @Contextual @SerialName(value = "profileChangedAt")
@@ -67,7 +67,7 @@ public data class UserResponseDto (
 
     /* Profile image path */
     @SerialName(value = "profileImagePath")
-    val profileImagePath: kotlin.String?
+    val profileImagePath: kotlin.String
 
 ) {
 

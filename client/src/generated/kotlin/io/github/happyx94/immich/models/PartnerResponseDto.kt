@@ -62,7 +62,7 @@ public data class PartnerResponseDto (
 
     /* User name */
     @SerialName(value = "name")
-    val name: kotlin.String?,
+    val name: kotlin.String,
 
     /* Profile change date */
     @Contextual @SerialName(value = "profileChangedAt")
@@ -70,7 +70,7 @@ public data class PartnerResponseDto (
 
     /* Profile image path */
     @SerialName(value = "profileImagePath")
-    val profileImagePath: kotlin.String?,
+    val profileImagePath: kotlin.String,
 
     /* Show in timeline */
     @SerialName(value = "inTimeline")

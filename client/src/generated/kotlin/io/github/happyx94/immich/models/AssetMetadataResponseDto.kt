@@ -52,7 +52,7 @@ public data class AssetMetadataResponseDto (
 
     /* Metadata value (object) */
     @Contextual @SerialName(value = "value")
-    val `value`: kotlin.collections.Map<kotlin.String, kotlinx.serialization.json.JsonElement?>
+    val `value`: kotlin.collections.Map<kotlin.String, kotlinx.serialization.json.JsonElement>
 
 ) {
 

@@ -34,15 +34,15 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 /**
- * @param name Passkey name
+ * @param customCss Custom CSS for theming
  */
 @Serializable
 
-public data class PasskeyUpdateDto (
+public data class PublicConfigThemeDto (
 
-    /* Passkey name */
-    @SerialName(value = "name")
-    val name: kotlin.String?
+    /* Custom CSS for theming */
+    @SerialName(value = "customCss")
+    val customCss: kotlin.String
 
 ) {
 

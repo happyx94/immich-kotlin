@@ -36,7 +36,7 @@ import kotlinx.serialization.encoding.Encoder
 /**
  * Sync entity type
  *
- * Values: AuthUserV1,AuthUserV2,UserV1,UserDeleteV1,AssetV1,AssetV2,AssetDeleteV1,AssetExifV1,AssetEditV1,AssetEditDeleteV1,AssetMetadataV1,AssetMetadataDeleteV1,AssetOcrV1,AssetOcrDeleteV1,PartnerV1,PartnerDeleteV1,PartnerAssetV1,PartnerAssetV2,PartnerAssetBackfillV1,PartnerAssetBackfillV2,PartnerAssetDeleteV1,PartnerAssetExifV1,PartnerAssetExifBackfillV1,PartnerStackBackfillV1,PartnerStackDeleteV1,PartnerStackV1,AlbumV1,AlbumV2,AlbumV3,AlbumDeleteV1,AlbumUserV1,AlbumUserBackfillV1,AlbumUserDeleteV1,AlbumAssetCreateV1,AlbumAssetCreateV2,AlbumAssetUpdateV1,AlbumAssetUpdateV2,AlbumAssetBackfillV1,AlbumAssetBackfillV2,AlbumAssetExifCreateV1,AlbumAssetExifUpdateV1,AlbumAssetExifBackfillV1,AlbumToAssetV1,AlbumToAssetDeleteV1,AlbumToAssetBackfillV1,MemoryV1,MemoryV2,MemoryDeleteV1,MemoryToAssetV1,MemoryToAssetV2,MemoryToAssetDeleteV1,StackV1,StackDeleteV1,PersonV1,PersonDeleteV1,AssetFaceV1,AssetFaceV2,AssetFaceV3,AssetFaceDeleteV1,UserMetadataV1,UserMetadataDeleteV1,SyncAckV1,SyncResetV1,SyncCompleteV1,SyncPendingResetV1,unknown_default_open_api
+ * Values: AuthUserV1,AuthUserV2,UserV1,UserDeleteV1,AssetV1,AssetV2,AssetDeleteV1,AssetExifV1,AssetEditV1,AssetEditDeleteV1,AssetMetadataV1,AssetMetadataDeleteV1,AssetOcrV1,AssetOcrDeleteV1,PartnerV1,PartnerDeleteV1,PartnerAssetV1,PartnerAssetV2,PartnerAssetBackfillV1,PartnerAssetBackfillV2,PartnerAssetDeleteV1,PartnerAssetExifV1,PartnerAssetExifBackfillV1,PartnerStackBackfillV1,PartnerStackDeleteV1,PartnerStackV1,AlbumV1,AlbumV2,AlbumDeleteV1,AlbumUserV1,AlbumUserBackfillV1,AlbumUserDeleteV1,AlbumAssetCreateV1,AlbumAssetCreateV2,AlbumAssetUpdateV1,AlbumAssetUpdateV2,AlbumAssetBackfillV1,AlbumAssetBackfillV2,AlbumAssetExifCreateV1,AlbumAssetExifUpdateV1,AlbumAssetExifBackfillV1,AlbumToAssetV1,AlbumToAssetDeleteV1,AlbumToAssetBackfillV1,MemoryV1,MemoryV2,MemoryDeleteV1,MemoryToAssetV1,MemoryToAssetV2,MemoryToAssetDeleteV1,StackV1,StackDeleteV1,PersonV1,PersonDeleteV1,AssetFaceV1,AssetFaceV2,AssetFaceV3,AssetFaceDeleteV1,UserMetadataV1,UserMetadataDeleteV1,SyncAckV1,SyncResetV1,SyncCompleteV1,unknown_default_open_api
  */
 @Serializable(with = SyncEntityTypeSerializer::class)
 public enum class SyncEntityType(public val value: kotlin.String) {
@@ -124,9 +124,6 @@ public enum class SyncEntityType(public val value: kotlin.String) {
 
     @SerialName(value = "AlbumV2")
     AlbumV2("AlbumV2"),
-
-    @SerialName(value = "AlbumV3")
-    AlbumV3("AlbumV3"),
 
     @SerialName(value = "AlbumDeleteV1")
     AlbumDeleteV1("AlbumDeleteV1"),
@@ -232,9 +229,6 @@ public enum class SyncEntityType(public val value: kotlin.String) {
 
     @SerialName(value = "SyncCompleteV1")
     SyncCompleteV1("SyncCompleteV1"),
-
-    @SerialName(value = "SyncPendingResetV1")
-    SyncPendingResetV1("SyncPendingResetV1"),
 
     @SerialName(value = "unknown_default_open_api")
     unknown_default_open_api("unknown_default_open_api");
