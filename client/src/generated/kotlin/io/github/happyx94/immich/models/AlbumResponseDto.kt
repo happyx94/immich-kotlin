@@ -49,7 +49,7 @@ import kotlinx.serialization.encoding.Encoder
  * @param isPinned Is album pinned
  * @param shared Is shared album
  * @param updatedAt Last update date
- * @param contributorCounts
+ * @param contributorCounts Only returned when retrieving a single album. Use the album contributions endpoint instead.
  * @param endDate UTC representation of (local) end date (latest asset)
  * @param lastModifiedAssetTimestamp Last modified asset timestamp
  * @param order
@@ -107,6 +107,7 @@ public data class AlbumResponseDto (
     @Contextual @SerialName(value = "updatedAt")
     val updatedAt: java.time.OffsetDateTime,
 
+    /* Only returned when retrieving a single album. Use the album contributions endpoint instead. */
     @SerialName(value = "contributorCounts")
     val contributorCounts: kotlin.collections.List<ContributorCountResponseDto>? = null,
 

@@ -28,6 +28,7 @@ usually work since Immich rarely removes fields.
 | immich-kotlin | Immich API |
 | --- | --- |
 | 0.1.0 | v4.0.0 |
+| 0.1.1 | v4.0.1 |
 
 The version is also in code: `IMMICH_API_VERSION`.
 

@@ -28,6 +28,7 @@ import okhttp3.Call
 import okhttp3.HttpUrl
 
 import io.github.happyx94.immich.models.AddUsersDto
+import io.github.happyx94.immich.models.AlbumContributionResponseDto
 import io.github.happyx94.immich.models.AlbumResponseDto
 import io.github.happyx94.immich.models.AlbumStatisticsResponseDto
 import io.github.happyx94.immich.models.AlbumsAddAssetsDto
@@ -431,6 +432,79 @@ public open class AlbumsApi(basePath: kotlin.String = defaultBasePath, client: C
         return RequestConfig(
             method = RequestMethod.DELETE,
             path = "/albums/{id}".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * GET /albums/{id}/contributions
+     * Retrieve album contributions
+     * Retrieve the number of assets each user added to a specific album.
+     * @param id 
+     * @return kotlin.collections.List<AlbumContributionResponseDto>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    public fun getAlbumContributions(id: java.util.UUID) : kotlin.collections.List<AlbumContributionResponseDto> {
+        val localVarResponse = getAlbumContributionsWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.collections.List<AlbumContributionResponseDto>
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /albums/{id}/contributions
+     * Retrieve album contributions
+     * Retrieve the number of assets each user added to a specific album.
+     * @param id 
+     * @return ApiResponse<kotlin.collections.List<AlbumContributionResponseDto>?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    public fun getAlbumContributionsWithHttpInfo(id: java.util.UUID) : ApiResponse<kotlin.collections.List<AlbumContributionResponseDto>?> {
+        val localVariableConfig = getAlbumContributionsRequestConfig(id = id)
+
+        return request<Unit, kotlin.collections.List<AlbumContributionResponseDto>>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation getAlbumContributions
+     *
+     * @param id 
+     * @return RequestConfig
+     */
+    public fun getAlbumContributionsRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/albums/{id}/contributions".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,
