@@ -14,7 +14,7 @@ JAVA="${JAVA_HOME:+$JAVA_HOME/bin/}java"
 
 if [ ! -f "$JAR" ]; then
   mkdir -p "$(dirname "$JAR")"
-  curl -fsSL -o "$JAR.tmp" \
+  curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 -o "$JAR.tmp" \
     "https://repo1.maven.org/maven2/org/openapitools/openapi-generator-cli/${GENERATOR_VERSION}/openapi-generator-cli-${GENERATOR_VERSION}.jar"
   if command -v sha256sum >/dev/null; then SHA="sha256sum"; else SHA="shasum -a 256"; fi
   echo "${GENERATOR_SHA256}  $JAR.tmp" | $SHA -c - >/dev/null
@@ -22,7 +22,7 @@ if [ ! -f "$JAR" ]; then
 fi
 
 mkdir -p spec
-curl -fsSL -o spec/immich-openapi-specs.json \
+curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 -o spec/immich-openapi-specs.json \
   "https://raw.githubusercontent.com/immich-app/immich/${TAG}/open-api/immich-openapi-specs.json"
 echo "$TAG" > spec/IMMICH_VERSION
 
