@@ -131,7 +131,86 @@ def main() -> None:
         r"?.substringAfterLast('/')?.substringAfterLast('\\')",
     )
 
-    # 5. Version constant and one accessor per API class for ImmichClient.
+    # 5. Multipart file names: the generator put the raw name into the Content-Disposition header, so any
+    #    non-ASCII name failed OkHttp's header check before the request was sent, and a '"' broke the header.
+    #    Escape '"' and '\\', and send the name as UTF-8 like browsers do.
+    replace_once(
+        client,
+        r'''    protected fun buildPartHeaders(name: String, headers: Map<String, String>, filename: String? = null): Headers {
+        val disposition = if (filename != null) {
+            "form-data; name=\"$name\"; filename=\"$filename\""
+        } else {
+            "form-data; name=\"$name\""
+        }
+        return (headers.filterKeys { it != "Content-Type" } + ("Content-Disposition" to disposition)).toHeaders()
+    }
+''',
+        r'''    protected fun buildPartHeaders(name: String, headers: Map<String, String>, filename: String? = null): Headers {
+        val disposition = buildString {
+            append("form-data; name=")
+            appendQuotedParam(name)
+            if (filename != null) {
+                append("; filename=")
+                appendQuotedParam(filename)
+            }
+        }
+        val builder = Headers.Builder()
+        headers.forEach { (key, value) ->
+            if (!key.equals("Content-Type", ignoreCase = true) && !key.equals("Content-Disposition", ignoreCase = true)) {
+                builder.add(key, value)
+            }
+        }
+        // File names can be non-ASCII. They are sent as raw UTF-8, like browsers do, which Immich decodes.
+        builder.addUnsafeNonAscii("Content-Disposition", disposition)
+        return builder.build()
+    }
+
+    /** Appends a quoted header parameter: escapes '"' and '\\', and percent-encodes CR and LF. */
+    private fun StringBuilder.appendQuotedParam(value: String) {
+        append('"')
+        for (ch in value) {
+            when (ch) {
+                '"', '\\' -> append('\\').append(ch)
+                '\r' -> append("%0D")
+                '\n' -> append("%0A")
+                else -> append(ch)
+            }
+        }
+        append('"')
+    }
+''',
+    )
+
+    # 6. Downloads: delete the temp file if copying the body fails partway, instead of leaving it behind.
+    replace_once(
+        client,
+        r'''            val tempFile = java.nio.file.Files.createTempFile(prefix, suffix).toFile()
+            tempFile.deleteOnExit()
+            body.byteStream().use { inputStream ->
+                tempFile.outputStream().use { tempFileOutputStream ->
+                    inputStream.copyTo(tempFileOutputStream)
+                }
+            }
+            return tempFile as T
+''',
+        r'''            // The caller owns the returned file and should delete it when done; deleteOnExit is only a fallback.
+            val tempFile = java.nio.file.Files.createTempFile(prefix, suffix).toFile()
+            tempFile.deleteOnExit()
+            try {
+                body.byteStream().use { inputStream ->
+                    tempFile.outputStream().use { tempFileOutputStream ->
+                        inputStream.copyTo(tempFileOutputStream)
+                    }
+                }
+            } catch (e: Throwable) {
+                tempFile.delete()
+                throw e
+            }
+            return tempFile as T
+''',
+    )
+
+    # 7. Version constant and one accessor per API class for ImmichClient.
     (root / PKG / "ImmichApiVersion.kt").write_text(
         f"""// Written by scripts/postprocess.py. Do not edit.
 package io.github.happyx94.immich

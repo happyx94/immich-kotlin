@@ -20,6 +20,7 @@ import kotlinx.serialization.json.jsonPrimitive
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
+import okhttp3.mockwebserver.SocketPolicy
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -30,6 +31,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
+import java.io.File
 import java.time.OffsetDateTime
 import java.time.ZoneOffset
 import java.util.UUID
@@ -309,6 +311,45 @@ class ImmichClientTest {
         assertEquals(4000L, asset.height)
         assertNull(asset.stack)
         assertNull(asset.exifInfo)
+    }
+
+    @Test
+    fun uploadSendsNonAsciiAndQuotedFileNames() {
+        val assetId = UUID.randomUUID()
+        server.enqueue(json("""{"id":"$assetId","status":"created"}""", code = 201))
+        val photo = tmp.newFile("café 照片.jpg").apply { writeBytes(byteArrayOf(1, 2, 3)) }
+        val sidecar = tmp.newFile("say \"hi\" \\ there.xmp").apply { writeText("<x/>") }
+        val immich = ImmichClient(serverUrl(), apiKey = "k")
+        val now = OffsetDateTime.of(2025, 6, 1, 12, 30, 0, 0, ZoneOffset.UTC)
+
+        immich.assets.uploadAsset(assetData = photo, fileCreatedAt = now, fileModifiedAt = now, sidecarData = sidecar)
+
+        // Names go out as UTF-8 (what browsers send and what Immich decodes), quotes and backslashes escaped.
+        val body = server.takeRequest().body.readUtf8()
+        assertTrue(body.contains("Content-Disposition: form-data; name=\"assetData\"; filename=\"café 照片.jpg\"\r\n"))
+        assertTrue(
+            body.contains("Content-Disposition: form-data; name=\"sidecarData\"; filename=\"say \\\"hi\\\" \\\\ there.xmp\"\r\n"),
+        )
+    }
+
+    @Test
+    fun downloadDeletesPartialTempFileWhenTheBodyFails() {
+        val prefix = "partial-" + UUID.randomUUID()
+        server.enqueue(
+            MockResponse()
+                .setHeader("Content-Type", "application/octet-stream")
+                .setHeader("Content-Disposition", "attachment; filename=\"$prefix.jpg\"")
+                .setBody(okio.Buffer().write(ByteArray(256 * 1024)))
+                .setSocketPolicy(SocketPolicy.DISCONNECT_DURING_RESPONSE_BODY),
+        )
+        try {
+            ImmichClient(serverUrl(), apiKey = "k").assets.downloadAsset(UUID.randomUUID())
+            fail("expected the download to fail")
+        } catch (e: java.io.IOException) {
+            // expected
+        }
+        val tmpDir = File(System.getProperty("java.io.tmpdir"))
+        assertEquals(emptyList<String>(), tmpDir.list()!!.filter { it.startsWith(prefix) })
     }
 
     @Test

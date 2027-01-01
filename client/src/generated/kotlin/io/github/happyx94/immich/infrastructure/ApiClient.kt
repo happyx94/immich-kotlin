@@ -160,12 +160,37 @@ public open class ApiClient(public val baseUrl: String, public val client: Call.
      * @return Headers object ready for addPart()
      */
     protected fun buildPartHeaders(name: String, headers: Map<String, String>, filename: String? = null): Headers {
-        val disposition = if (filename != null) {
-            "form-data; name=\"$name\"; filename=\"$filename\""
-        } else {
-            "form-data; name=\"$name\""
+        val disposition = buildString {
+            append("form-data; name=")
+            appendQuotedParam(name)
+            if (filename != null) {
+                append("; filename=")
+                appendQuotedParam(filename)
+            }
         }
-        return (headers.filterKeys { it != "Content-Type" } + ("Content-Disposition" to disposition)).toHeaders()
+        val builder = Headers.Builder()
+        headers.forEach { (key, value) ->
+            if (!key.equals("Content-Type", ignoreCase = true) && !key.equals("Content-Disposition", ignoreCase = true)) {
+                builder.add(key, value)
+            }
+        }
+        // File names can be non-ASCII. They are sent as raw UTF-8, like browsers do, which Immich decodes.
+        builder.addUnsafeNonAscii("Content-Disposition", disposition)
+        return builder.build()
+    }
+
+    /** Appends a quoted header parameter: escapes '"' and '\\', and percent-encodes CR and LF. */
+    private fun StringBuilder.appendQuotedParam(value: String) {
+        append('"')
+        for (ch in value) {
+            when (ch) {
+                '"', '\\' -> append('\\').append(ch)
+                '\r' -> append("%0D")
+                '\n' -> append("%0A")
+                else -> append(ch)
+            }
+        }
+        append('"')
     }
 
     /**
@@ -367,12 +392,18 @@ public open class ApiClient(public val baseUrl: String, public val client: Call.
             }
 
             // Attention: if you are developing an android app that supports API Level 25 and below, please check flag supportAndroidApiLevel25AndBelow in https://openapi-generator.tech/docs/generators/kotlin#config-options
+            // The caller owns the returned file and should delete it when done; deleteOnExit is only a fallback.
             val tempFile = java.nio.file.Files.createTempFile(prefix, suffix).toFile()
             tempFile.deleteOnExit()
-            body.byteStream().use { inputStream ->
-                tempFile.outputStream().use { tempFileOutputStream ->
-                    inputStream.copyTo(tempFileOutputStream)
+            try {
+                body.byteStream().use { inputStream ->
+                    tempFile.outputStream().use { tempFileOutputStream ->
+                        inputStream.copyTo(tempFileOutputStream)
+                    }
                 }
+            } catch (e: Throwable) {
+                tempFile.delete()
+                throw e
             }
             return tempFile as T
         }

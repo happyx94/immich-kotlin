@@ -69,6 +69,9 @@ Calls are blocking; run them off the main thread (e.g. `withContext(Dispatchers.
 `ClientException` / `ServerException` with `statusCode`. Each method also has a `...WithHttpInfo` variant that
 returns the raw status and headers.
 
+Methods that download a file (`downloadAsset`, `viewAsset`, `playAssetVideo`, ...) return a `File` in the
+system temp directory. Delete it when you're done with it; it's only removed automatically when the JVM exits.
+
 ## Generated code
 
 The sources in `client/src/generated` come from
@@ -85,7 +88,8 @@ Choices worth knowing:
   are nullable are always sent. Sending an explicit `null` for an optional field isn't supported yet.
 - Free-form objects are `JsonElement`, and the crop/rotate/mirror edit `parameters` are a `JsonObject`.
 - A few fixes are applied after generation (`scripts/postprocess.py`): dates always include seconds, unset multipart
-  fields are left out, and list/object multipart fields such as upload `metadata` are sent as JSON.
+  fields are left out, list/object multipart fields such as upload `metadata` are sent as JSON, and upload file
+  names are sent as UTF-8 with quotes escaped.
 
 ## Not covered
 
